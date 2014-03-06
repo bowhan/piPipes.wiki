@@ -1,0 +1,43 @@
+# Genome Assembly Supported
+Currently, _Drosophila melanogaster_ and _Mus Musculus_ piRNAs are the mostly well studied. **pipipe** is optimized for those two species (assembly version _dm3_ and _mm9_). For other organisms, due to either the relatively immature piRNA cluster annotation or the authors' poor knowledge, some functions might not be performed. But we really would like to cooperate with experts to make **pipipe** more generic in terms of the organism it supports. 
+
+## Names of Files in the **_common_** folder
+**pipipe** downloads annotations from **iGenome (UCSC version)**, which usually has included **genomic sequence(fasta)**, **rRNA(fasta)**, **transcriptome(gtf)**. 
+**pipipe** has included the **repBase(fasta)** in the github for dm3 and mm9. For other genomes, please retrieve the `repBase.fa` and name it `${GENOME}.repBase.fa` in the `common/${GENOME}` directory.      
+For genome like _dm3_, there are transposon annotation from both **repBase** and **flyBase**, we call the them _repBase_ and _transposon_ respectively.     
+**pipipe** also includes a bunch of **genomic features(bed)**. Please also include them in the `common/${GENOME}` directory and add them in the `TARGET array` in `common/${GENOME}/genomic_features`. 
+      
+1. **pipipe** builds **bowtie** index of the **genome sequence** for _small RNA_, **STAR** index for _long RNA_ and **Bowtie2** index for _DNA_. The genome sequence is named `$GENOME.fa`.     
+2. **pipipe** builds **bowtie** index of the **rRNA** for _small RNA_, **bowtie2** index for _normal RNA_. The rRNA sequence is named `rRNA.fa`.     
+3. **pipipe** builds **bowtie** index of the **repBase/transposon/piRNA cluster** for _small RNA_. They were named `${GENOME}.repBase.fa` `${GENOME}.transposon.fa` and `${GENOME}.piRNAcluster.fa` respectively.     
+4. **pipipe** builds **bowtie** index of the **transcriptome + repBase + piRNA cluster** for _small RNA_, **Bowtie2** index for _long RNA_, and use eXpress to quantify them with sam/bam as the input;  
+
+### dm3
+**pipipe** downloads the annotation from iGenome, which misses the **chrU** and **X-TAS**. **pipipe** then downloads **chrU.fa** from UCSC and put X-TAS.fa in the github repository due to its small size. **pipipe** ships with a few annotations bed and gtf files, mostly from [flyBase](http://flybase.org/). 
+
+For piRNA cluster annotation, **pipipe** uses the [Brennecke, et al., Cell, 2007](http://www.cell.com/fulltext/S0092-8674(07)00257-7). 
+
+For transposons, **pipipe** uses two annotations. One (_transposon_) from [flyBase](http://flybase.org/) and one _repBase_ from [repBase](http://www.girinst.org/repbase/). The _transposon_ annotation has been used in the Zamore Lab since [Li, et al., Cell, 2009](http://www.sciencedirect.com/science/article/pii/S0092867409004528). 
+
+### mm9
+**pipipe** downloads the annotation from iGenome
+
+**pipipe** uses the piRNA cluster annotation from [Li, et al., Mol Cell, 2013](http://www.sciencedirect.com/science/article/pii/S109727651300172X) and transposon annotation from repBase. 
+
+### other genomes
+in order for **pipipe** to perform its full function on other genomes, following steps should be completed:
+1. piRNA cluster annotation    
+Run `proTRAC` to get piRNA cluster annotation    
+Rosenkranz D and Zischler H. 2012. proTRAC--a software for probabilistic piRNA cluster detection, visualization and analysis. *BMC Bioinformatics* 13: 5.     
+2. get gene structure annotations from UCSC table browser or through the mySQL interface      
+3. Edit the `genomic_features` file under the genome folder ( like *dm3* or *mm9* ). like
+```Bash
+# this is required to get rid of tRNA, tRNA, snoRNA...
+rtRNA=$COMMON_FOLDER/UCSC.RepeatMask.bed.rtRNA.gz 
+# cluster annotation
+piRNA_Cluster=$COMMON_FOLDER/piRNAcluster.bed.gz # piRNA cluster annnotation
+# gene annotation
+Gene=$COMMON_FOLDER/gene.bed # gene annotation
+# put the name of the VARIABLES in this array in order to pipipe to use it
+declare -a TARGETS=( "piRNA_Cluster" "Gene")
+```
