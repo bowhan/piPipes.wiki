@@ -1,5 +1,5 @@
 <img align="right" src="https://dl.dropboxusercontent.com/u/5238651/pipipe%20logo.jpg" width="80%" height="80%" />
-
+#**pipipe**
 This is an integrated pipeline developed in the [Zamore Lab](http://www.umassmed.edu/zamore) and [ZLab](http://zlab.umassmed.edu/zlab) to analyze piRNA/transposon from different Next Generation Sequencing (*small RNA-Seq, RNA-Seq, Genomic-Seq, ChIP-Seq, CAGE-Seq and Degradome-Seq*). This pipeline provides generic interface for different organisms/genomes with a particular emphasis/optimization on fruit-fly ovary and mouse testis samples, which were the main focus in our labs as well as the piRNA field. 
 
 please see the [main page](https://github.com/bowhan/pipipe) for a brief introduction on **pipipe** and below for detailed description for each tool.
