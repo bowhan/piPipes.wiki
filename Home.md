@@ -9,13 +9,13 @@ please see the [main page](https://github.com/bowhan/piper) for a brief introduc
 
 [smallRNA](wiki/smallRNA)
 
-[RNASeq](wiki/RNASeq)
+[RNA-seq](wiki/RNASeq)
 
-[CAGESeq or DegradomeSeq](wiki/DegradomeSeq)
+[CAGE-seq or Degradome-seq](wiki/DegradomeSeq)
 
-[GenomeSeq](wiki/GenomeSeq)
+[Genome-seq](wiki/GenomeSeq)
 
-[ChIPSeq](wiki/ChIPSeq)
+[ChIP-seq](wiki/ChIPSeq)
 
 This is the basic directory structure in **pipie**
 
