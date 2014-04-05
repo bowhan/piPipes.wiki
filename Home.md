@@ -7,7 +7,7 @@ please see the [main page](https://github.com/bowhan/piper) for a brief introduc
 
 [installation](wiki/installation)
 
-[smallRNA](wiki/smallRNA)
+[small RNA](wiki/smallRNA)
 
 [RNA-seq](wiki/RNASeq)
 
