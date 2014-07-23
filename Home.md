@@ -1,5 +1,5 @@
 <img align="right" src="https://dl.dropboxusercontent.com/u/5238651/pipipe%20logo.jpg" width="80%" height="80%" />
-#**Pipipes**
+#**piPipes**
 A set of pipelines developed in the [Zamore Lab](http://www.umassmed.edu/zamore) and [ZLab](http://zlab.umassmed.edu/zlab) to analyze piRNA/transposon from different Next Generation Sequencing libraries (*small RNA-seq*, *RNA-seq*, *Genome-seq*, *ChIP-seq*, *CAGE/Degradome-Seq*).			
 This pipeline provides generic interface for different organisms/genomes with a particular emphasis/optimization on fruitfly ovary and mouse testis samples, which were the main focus in our labs as well as the piRNA field. 
 
