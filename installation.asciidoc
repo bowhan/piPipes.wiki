@@ -1,8 +1,8 @@
-## Genome installation pipeline for piPipes
+# piPipes: Genome installation pipeline
 piPipes provides an uniform interface for different organisms/genomes. Due to the limit on individual file sizes from github, genome sequence and annotation files have to be downloaded. +
 The users will need to perform an **installation** step to download the files and prepare them for other pipelines. +
 
-### To run the installation
+## To run the installation
 To install the genome in one step +
 ```bash
 piPipes install -g dm3		# fly genome dm3
@@ -20,14 +20,14 @@ piPipes install -g dm3
 * piPipes use `wget --continue` so the downloading will be resumed even if the installation is disrupted. +
 * During the installation, the user will be prompted to define the length of siRNAs and piRNAs. Our lab uses 20-22 nt for fly/mouse siRNA, 23–29 nt for fly piRNA and 23–35 for mouse piRNA. The information is stored in `common/dm3/variables` files and users can change the values manually. +
 
-## Genome Assembly Supported
+### Genome Assembly Supported
 Currently, _Drosophila melanogaster_ and _Mus Musculus_ piRNAs are the mostly well studied. **piPipes** is optimized for those two species (assembly version _dm3_ and _mm9_). For other organisms, due to either the relatively immature piRNA cluster annotation or the authors' poor knowledge, some functions might not be performed. But we really would like to cooperate with experts to make **piPipes** more generic in terms of the organism it supports. 
 
-### File organization
+#### File organization
 All the files for a specific genome are stored under the `/path/to/piPipes/common/`. For example, fly files are stored under `/path/to/piPipes/common/dm3`. +
 There are already some annotaion files, whose sizes are small enough to fit in Github, come with piPipes. Most of them are in gziped BED format. +
 
-### **_common_** folder
+#### **_common_** folder
 **piPipes** downloads annotations from **iGenome (UCSC version)**, which usually has included **genomic sequence (fasta)**, **rRNA (fasta)**, **transcriptome (gtf)** to be used by piPipes. +
 **piPipes** has included the **repBase(fasta)** in the github for _dm3_ and _mm9_. For other genomes, please retrieve the `repBase.fa` and name it `${GENOME}.repBase.fa` in the `common/${GENOME}` directory. +
 For example, run
@@ -39,32 +39,58 @@ For genome like _dm3_, there are transposon annotation from both **repBase** and
 **piPipes** also includes a bunch of **genomic features (bed)**. Please also include them in the `common/${GENOME}` directory and add them in the `TARGET array` in `common/${GENOME}/genomic_features`. Follow the following example to set up the 
 ```bash
 # variables for small RNA pipeline intersecting
-	MASK=$COMMON_FOLDER/UCSC.rRNA+tRNA+nonCoding.bed6.gz # tRNA, rRNA, nonCoding RNA (flyBase) from UCSC table browser
-	piRNA_Cluster=$COMMON_FOLDER/Brennecke.piRNAcluster.bed6.gz # piRNA cluster defined in Brennecke, et al,. Cell, 2007; no strand information
-	piRNA_Cluster_42AB=$COMMON_FOLDER/Brennecke.piRNAcluster.42AB.bed6.gz # 42AB
-	piRNA_Cluster_20A=$COMMON_FOLDER/Brennecke.piRNAcluster.20A.bed6.gz # 20A
-	piRNA_Cluster_flam=$COMMON_FOLDER/Brennecke.piRNAcluster.flam.bed6.gz # flam
-	repeatMasker=$COMMON_FOLDER/UCSC.RepeatMask.bed # repeatMakser obtained from UCSC
-	repeatMasker_IN_Cluster=$COMMON_FOLDER/UCSC.RepeatMask.inCluster.bed.gz # repeat masker identified region that fall into piRNA cluster
-	repeatMasker_OUT_Cluster=$COMMON_FOLDER/UCSC.RepeatMask.outCluster.bed.gz # repeat masker identified region that fall outside piRNA cluster
-	Trn=$COMMON_FOLDER/Zamore.transposon.bed.gz # transposon region used in Li, et al., Cell, 2009. More conserved than repeat masker
-	Trn_IN_Cluster=$COMMON_FOLDER/Zamore.transposon.inCluster.bed.gz # transposon region in cluster
-	Trn_OUT_Cluster=$COMMON_FOLDER/Zamore.transposon.outCluster.bed.gz # transposon region out cluster
-	Trn_GROUP0=$COMMON_FOLDER/Zamore.transposon.group0.bed.gz # transposons that failed to pass threshold in Li, et al., Cell, 2009. More conserved than repeat masker
-	Trn_GROUP1=$COMMON_FOLDER/Zamore.transposon.group1.bed.gz # group 1 transposon in Li, et al., Cell, 2009, mainly germline
-	Trn_GROUP2=$COMMON_FOLDER/Zamore.transposon.group2.bed.gz # group 2 transposon in Li, et al., Cell, 2009
-	Trn_GROUP3=$COMMON_FOLDER/Zamore.transposon.group3.bed.gz # group 3 transposon in Li, et al., Cell, 2009, mainly somatic
-	flyBase_Gene=$COMMON_FOLDER/UCSC.flyBase.Genes.bed12.gz # flyBase gene
-	flyBase_Exon=$COMMON_FOLDER/UCSC.flyBase.Exons.bed.gz # flyBase exons
-	flyBase_Intron=$COMMON_FOLDER/UCSC.flyBase.Introns.bed.gz # flyBase introns
-	flyBase_Intron_xRM=$COMMON_FOLDER/UCSC.flyBase.Introns_xRM.bed.gz  ## flyBase introns that subtract repeatMasker
-	flyBase_5UTR=$COMMON_FOLDER/UCSC.flyBase.5UTR.bed.gz # flyBase 5' UTR
-	flyBase_CDS=$COMMON_FOLDER/UCSC.flyBase.CDS.bed.gz # flyBase CDS
-	flyBase_3UTR=$COMMON_FOLDER/UCSC.flyBase.3UTR.bed.gz # flyBase 3' UTR
-	cisNATs=$COMMON_FOLDER/cisNATs.bed.gz # cis-NATs
-	structural_loci=$COMMON_FOLDER/structured_loci.bed.gz # structural loci
-	lincRNA=$COMMON_FOLDER/lincRNA.Young.bed6.gz # linc RNA identified in 'Identification and properties of 1,119 candidate lincRNA loci in the Drosophila melanogaster genome. Genome Biol Evol. 2012;4(4):427-42.'
+	MASK=$COMMON_FOLDER/UCSC.rRNA+tRNA+nonCoding.bed6.gz 
+	# tRNA, rRNA, nonCoding RNA (flyBase) from UCSC table browser
+	piRNA_Cluster=$COMMON_FOLDER/Brennecke.piRNAcluster.bed6.gz 
+	# piRNA cluster defined in Brennecke, et al,. Cell, 2007; no strand information
+	piRNA_Cluster_42AB=$COMMON_FOLDER/Brennecke.piRNAcluster.42AB.bed6.gz 
+	# 42AB
+	piRNA_Cluster_20A=$COMMON_FOLDER/Brennecke.piRNAcluster.20A.bed6.gz 
+	# 20A
+	piRNA_Cluster_flam=$COMMON_FOLDER/Brennecke.piRNAcluster.flam.bed6.gz 
+	# flam
+	repeatMasker=$COMMON_FOLDER/UCSC.RepeatMask.bed 
+	# repeatMakser obtained from UCSC
+	repeatMasker_IN_Cluster=$COMMON_FOLDER/UCSC.RepeatMask.inCluster.bed.gz 
+	# repeat masker identified region that fall into piRNA cluster
+	repeatMasker_OUT_Cluster=$COMMON_FOLDER/UCSC.RepeatMask.outCluster.bed.gz 
+	# repeat masker identified region that fall outside piRNA cluster
+	Trn=$COMMON_FOLDER/Zamore.transposon.bed.gz 
+	# transposon region used in Li, et al., Cell, 2009. More conserved than repeat masker
+	Trn_IN_Cluster=$COMMON_FOLDER/Zamore.transposon.inCluster.bed.gz 
+	# transposon region in cluster
+	Trn_OUT_Cluster=$COMMON_FOLDER/Zamore.transposon.outCluster.bed.gz 
+	# transposon region out cluster
+	Trn_GROUP0=$COMMON_FOLDER/Zamore.transposon.group0.bed.gz 
+	# transposons that failed to pass threshold in Li, et al., Cell, 2009. More conserved than repeat masker
+	Trn_GROUP1=$COMMON_FOLDER/Zamore.transposon.group1.bed.gz 
+	# group 1 transposon in Li, et al., Cell, 2009, mainly germline
+	Trn_GROUP2=$COMMON_FOLDER/Zamore.transposon.group2.bed.gz 
+	# group 2 transposon in Li, et al., Cell, 2009
+	Trn_GROUP3=$COMMON_FOLDER/Zamore.transposon.group3.bed.gz 
+	# group 3 transposon in Li, et al., Cell, 2009, mainly somatic
+	flyBase_Gene=$COMMON_FOLDER/UCSC.flyBase.Genes.bed12.gz 
+	# flyBase gene
+	flyBase_Exon=$COMMON_FOLDER/UCSC.flyBase.Exons.bed.gz 
+	# flyBase exons
+	flyBase_Intron=$COMMON_FOLDER/UCSC.flyBase.Introns.bed.gz 
+	# flyBase introns
+	flyBase_Intron_xRM=$COMMON_FOLDER/UCSC.flyBase.Introns_xRM.bed.gz  
+	# flyBase introns that subtract repeatMasker
+	flyBase_5UTR=$COMMON_FOLDER/UCSC.flyBase.5UTR.bed.gz 
+	# flyBase 5' UTR
+	flyBase_CDS=$COMMON_FOLDER/UCSC.flyBase.CDS.bed.gz 
+	# flyBase CDS
+	flyBase_3UTR=$COMMON_FOLDER/UCSC.flyBase.3UTR.bed.gz 
+	# flyBase 3' UTR
+	cisNATs=$COMMON_FOLDER/cisNATs.bed.gz 
+	# cis-NATs
+	structural_loci=$COMMON_FOLDER/structured_loci.bed.gz 
+	# structural loci
+	lincRNA=$COMMON_FOLDER/lincRNA.Young.bed6.gz 
+	# linc RNA identified in 'Identification and properties of 1,119 candidate lincRNA loci in the Drosophila melanogaster genome. Genome Biol Evol. 2012;4(4):427-42.'
 	unannotated=$COMMON_FOLDER/unannotated_genome.bed.gz
+	# unannoated region, basically all the genome segments between annotations defined above
 	declare -a TARGETS=( \
 	"piRNA_Cluster" \
 	"piRNA_Cluster_42AB" \
