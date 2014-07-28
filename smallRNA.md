@@ -1,17 +1,17 @@
 # piPipes: small RNA pipeline
-This document explains how to run the small RNA pipeline from *piPipes* and how to interpret the output.
+This document explains how to run the small RNA pipeline from **piPipes** and how to interpret the output.
 
 The small RNA pipeline contains two modes: single-sample mode and dual-sample mode. Please see the examples below.
 
-### Example 1. Run single small RNA library
-#### Install the fly dm3 genome, if haven't done so
+## Example 1. Run single small RNA library
+### Install the fly dm3 genome, if you haven't done so
 ```bash
 # require internet access
 piPipes install -g dm3
 ```
-You will be prompted to define the length of siRNA and piRNA. For fly, our lab uses 20-22 nt for siRNA and 23-29 for piRNA.
+You will be prompted to define the length of siRNA and piRNA. For fly, our lab uses 20-22 nt for siRNAs and 23-29 for piRNAs.
 
-#### Download small RNA data from SRA
+### Download small RNA data from SRA
 ```bash
 # use fastq-dump from SRATools (http://www.ncbi.nlm.nih.gov/Traces/sra/?view=software)
 # to download data and convert to fastq; require internet access
@@ -21,15 +21,15 @@ fastq-dump -F -Z SRR010951 | \
 	gzip > Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz
 ```
 
-#### Run the small RNA pipeline
-##### Check usage message
+### Run the small RNA pipeline
+#### Check usage message
 ```bash
 piPipes small
 # or
 piPipes small -h
 ```
 
-##### Using default parameters
+#### Using default parameters
 ```bash
 # -i: input file
 # -g: use fly genome, need the genome dm3 to be installed first
@@ -42,7 +42,7 @@ piPipes small \
 	2> Zamore.SRA.ago3_het.ox.ovary.piPipes.stderr
 ```
 
-##### Debug mode with more information printed to stderr
+#### Debug mode with more information printed to stderr
 ```bash
 # -i: input file
 # -g: use fly genome, need the genome dm3 to be installed first
@@ -55,7 +55,7 @@ piPipes_debug small \
 	2> Zamore.SRA.ago3_het.ox.ovary.piPipes.stderr
 ```
 
-##### Run the pipeline with optional parameter
+#### Run the pipeline with optional parameter
 ```bash
 # -i: input file
 # -g: use fly genome, need the genome dm3 to be installed first
@@ -91,7 +91,7 @@ piPipes small \
 	2> Zamore.SRA.ago3_het.ox.ovary.piPipes.stderr
 ```
 
-##### Interpretation of the output files
+### Interpretation of the output files
 The output folder should contain following folders
 ```bash
 # using `Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz` as input
@@ -130,7 +130,7 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.al.insert
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.insert
 ```
 
-`rRNA_mapping/` contains information on rRNA mapping. **piPipes** remove reads mappable to rRNA first since rRNA has been known to be the main source of contamination in small RNA, especially fly 2S that is 30 nt and easily cloned.
+`rRNA_mapping/` contains information on rRNA mapping. **piPipes** removes reads mappable to rRNA first since rRNA has been known to be the main source of contamination in small RNA, especially fly 2S that is 30 nt and easily cloned.
 
 However, it has been reported that small RNAs can be produced from tRNA and snoRNA. Thus tRNAs and snoRNAs are not included here.
 ```bash
@@ -281,7 +281,7 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0.all.x_rpmk_MASK.bed2
 
 `post_genome_mapping/` contains output of post-genome mapping. It is empty since we didn't use `-O` option.
 
-`transposon_piRNAcluster_mapping_normalized_by_unique/` contains output that direct map reads to piRNA cluster and transposon instead of the genome.
+`transposon_piRNAcluster_mapping_normalized_by_unique/` contains output that direct mapped reads to piRNA clusters and transposons instead of the genome.
 
 ```bash
 # direct mapping to transposon, the annotation from flyBase
@@ -338,8 +338,8 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.repBase.pdf
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.piRNAcluster.pdf
 ```
 
-### Example 2. Run dual sample mode to compare small RNA libraries from two samples
-##### Run single sample mode for each library
+## Example 2. Run dual sample mode to compare small RNA libraries from two samples
+### Run single sample mode for each library
 ```bash
 fastq-dump -F -Z SRR010951 | \
 	cutadapt -a TCGTATGCCG -O 6 -m 18 --discard-untrimmed - | \
@@ -361,7 +361,7 @@ piPipes small \
 	2> Zamore.SRA.ago3_mut.ox.ovary.piPipes.stderr
 ```
 
-##### Run dual sample mode
+### Run dual sample mode
 ```bash
 #	-a: directory with output from single sample mode
 # -b: directory with output from single sample mode
@@ -381,7 +381,7 @@ piPipes small2 \
 	-N siRNA
 ```
 
-##### Interpretation of the output files
+### Interpretation of the output files
 The output folder should contain following folders
 ```bash
 # microRNA comparison
@@ -411,7 +411,7 @@ ago3.miRNA.relative.abundance.normalized_by_sirna
 
 `transposon_abundance/` contains reads information assigned to each transposon.
 
-*piPipes* uses genomic coordinate in this function and reads are partitioned by the number of times they mapped.
+*piPipes* uses genomic coordinates in this function and reads are partitioned by the number of times they are mapped.
 ```bash
 # ParaFly file, can ignore
 2933316381.para

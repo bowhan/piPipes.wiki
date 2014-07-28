@@ -1,29 +1,29 @@
 # piPipes: Genome-seq pipeline
-This document explains how to run the Genome-seq pipeline from *piPipes* and how to interpret the output.
+This document explains how to run the Genome-seq pipeline from **piPipes** and how to interpret the output.
 
-### Example 1. Run single Genome-seq library
-#### Install the mouse mm9 genome, if haven't done so
+## Example 1. Run single Genome-seq library
+### Install the mouse mm9 genome, if you haven't done so
 ```bash
 # require internet access
 piPipes install -g dm3
 ```
 
-#### Download Genome-seq data from SRA
+### Download Genome-seq data from SRA
 ```bash
 # use fastq-dump from SRATools (http://www.ncbi.nlm.nih.gov/Traces/sra/?view=software)
 # to download data and convert to fastq; require internet access
 fastq-dump -F --split-3 --gzip -A Theurkauf.GSQ.w1xHar.21day.ovary SRR333512
 ```
 
-#### Run the Genome-seq pipeline
-##### Check usage message
+### Run the Genome-seq pipeline
+#### Check usage message
 ```bash
 piPipes dna
 # or
 piPipes dna -h
 ```
 
-##### Using default parameters
+#### Using default parameters
 ```bash
 # -l: left read of  Genome-seq
 # -r: right read of Genome-seq
@@ -38,7 +38,7 @@ piPipes dna \
   2> Theurkauf.GSQ.w1xHar.21day.ovary.piPipes.stderr
 ```
 
-##### Run the pipeline with optional parameter
+#### Run the pipeline with optional parameter
 ```bash
 # -l: left read of  Genome-seq
 # -r: right read of Genome-seq
@@ -59,7 +59,7 @@ piPipes dna \
   2> Theurkauf.GSQ.w1xHar.21day.ovary.piPipes.stderr
 ```
 
-##### Interpretation of the output files
+### Interpretation of the output files
 
 ##Flowchart and example figures from our manuscript
 ******

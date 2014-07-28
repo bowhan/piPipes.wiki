@@ -1,14 +1,14 @@
 # piPipes: Degradome/RACE/CAGE-seq pipeline
-This document explains how to run the Degradome/RACE/CAGE-seq pipeline from *piPipes* and how to interpret the output.
+This document explains how to run the Degradome/RACE/CAGE-seq pipeline from **piPipes** and how to interpret the output.
 
-### Example 1. Run single Degradome-seq library
-#### Install the mouse mm9 genome, if haven't done so
+## Example 1. Run single Degradome-seq library
+### Install the mouse mm9 genome, if you haven't done so
 ```bash
 # require internet access
 piPipes install -g mm9
 ```
 
-#### Download Degradome-seq and small RNA-seq (optional) data from SRA
+### Download Degradome-seq and small RNA-seq (optional) data from SRA
 ```bash
 # use fastq-dump from SRATools (http://www.ncbi.nlm.nih.gov/Traces/sra/?view=software)
 # to download data and convert to fastq; require internet access
@@ -21,15 +21,15 @@ fastq-dump -F -Z SRR363958 | \
   gzip > Pillai.SRA.wild_type.testis.adult.trimmed.fq.gz
 ```
 
-#### Run the Degradome-seq pipeline
-##### Check usage message
+### Run the Degradome-seq pipeline
+#### Check usage message
 ```bash
 piPipes deg
 # or
 piPipes deg -h
 ```
 
-##### Using default parameters, without small RNA related analysis
+#### Using default parameters, without small RNA related analysis
 ```bash
 # -i: input fastq or gzipped fastq for the degradome-seq (Single-End)
 # -g: use mouse genome mm9
@@ -43,7 +43,7 @@ piPipes deg \
   1> Pillai.CAGE.miwi_het.testis.adult.piPipes.stdout \
   2> Pillai.CAGE.miwi_het.testis.adult.piPipes.stderr
 ```
-##### Run the pipeline with small RNA analysis (recommended)
+#### Run the pipeline with small RNA analysis (recommended)
 ```bash
 # run small RNA pipeline first
 # -i: input small RNA sequencing data in fastq or gzipped fastq format
@@ -57,6 +57,7 @@ piPipes small \
   -c 8 \
   1> Pillai.SRA.wild_type.testis.adult.piPipes.stdout \
   2> Pillai.SRA.wild_type.testis.adult.piPipes.stderr
+
 # run degradome pipeline with small RNA
 # -i: input fastq or gzipped fastq for the degradome-seq (Single-End)
 # -g: use mouse genome mm9
@@ -73,7 +74,7 @@ piPipes deg \
   2> Pillai.CAGE.miwi_het.testis.adult.piPipes.stderr
 ```
 
-##### Interpretation of the output files
+### Interpretation of the output files
 
 ##Flowchart and example figures from our manuscript
 ******
