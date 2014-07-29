@@ -131,7 +131,8 @@ Hannon.ChIP.H3K9me3.logLR.bigWig
 By default, **piPipes** extends 100 bp around the start/end/region and calculate the accumulated signals. The size can be toggled using `-x` option.
 
 ```bash
-# piPipes used three different methods to calculate the signal enrichment of IP/input, Poisson P value, Folder Enrichment and logLR.
+# piPipes used three different methods to calculate the signal enrichment of IP/input,
+# Poisson P value, Folder Enrichment and logLR.
 # for each position from -100 to 100
 $ head piRNA_Cluster_42AB.starts.txt
 piRNA_Cluster_42ABstart	Poisson P value	-100	0.121330
@@ -198,15 +199,15 @@ piPipes chip2 \
 ### Interpretation of the output files
 ```bash
 # pdfs output
-pdfs
+pdfs/
 # peak calling output from sample 1, without in-library normalization
-macs2_peaks_calling_no_normalization_nos_white
+macs2_peaks_calling_no_normalization_nos_white/
 # peak calling output from sample 2, without in-library normalization
-macs2_peaks_calling_no_normalization_nos_piwi
+macs2_peaks_calling_no_normalization_nos_piwi/
 # differential peaks calling between sample 1 and sample 2
-differential_peaks_calling
+differential_peaks_calling/
 # aggregate analysis on differentially expressed peaks identified
-aggregate_output
+aggregate_output/
 ```
 
 

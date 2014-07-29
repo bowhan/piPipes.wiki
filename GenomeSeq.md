@@ -1,7 +1,7 @@
 # piPipes: Genome-seq pipeline
 This document explains how to run the Genome-seq pipeline from **piPipes** and how to interpret the output.
 
-## Example 1. Run single Genome-seq library
+## Example. Run Genome-seq library
 ### Install the mouse mm9 genome, if you haven't done so
 ```bash
 # require internet access
@@ -45,8 +45,10 @@ piPipes dna \
 # -g: genome to use
 # -o: output directory
 # -d: VCF filtering depth, passed to "vcfutils.pl varFilter -D" and "retroseq.pl -call -depth"
-# -e: Transgene sequence in fasta format. piPipes calls TEMP to identify new transposon insertion site
-# -M: Use mrFast and VariationHunter. mrFast requires large amount of memory so it's off by default.
+# -e: Transgene sequence in fasta format. piPipes calls TEMP to identify new transposon
+#     insertion site
+# -M: Use mrFast and VariationHunter. mrFast requires large amount of memory so
+#     it's off by default.
 piPipes dna \
   -l Theurkauf.GSQ.w1xHar.21day.ovary_1.fastq.gz \
   -r Theurkauf.GSQ.w1xHar.21day.ovary_2.fastq.gz \

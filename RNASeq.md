@@ -60,7 +60,8 @@ piPipes_debug rna \
 # -o: output directory
 # -c: number of CPUs to use
 # -B: rounds of batch algorithm to use in eXpress. Read more on:
-# Roberts A and Pachter L (2012). Streaming fragment assignment for real-time analysis of sequencing experiments. Nature Methods.
+# Roberts A and Pachter L (2012). Streaming fragment assignment for real-time
+# analysis of sequencing experiments. Nature Methods.
 piPipes_debug rna \
   -l Zamore.RSQ.amyb_het.testis.14dpp.rep1_1.fastq.gz \
   -r Zamore.RSQ.amyb_het.testis.14dpp.rep1_2.fastq.gz \
