@@ -95,14 +95,23 @@ For transposons, **piPipes** uses two annotations. One (_transposon_) from [flyB
 ### other genomes
 In order for **piPipes** to perform its full function on other genomes, following steps should be completed:
 1.	piRNA cluster annotation
+
 Run `proTRAC` or `piClust` to get piRNA cluster annotation in BED format.
+
 Rosenkranz D and Zischler H. 2012. proTRAC--a software for probabilistic piRNA cluster detection, visualization and analysis. *BMC Bioinformatics* 13: 5.
+
 Jung, I., Park, J. C. & Kim, S. piClust: A density based piRNA clustering algorithm. *Comput Biol Chem* (2014).
+
 2.	get gene structure annotations from UCSC table browser or through the mySQL interface. We have already included those files for many organisms in the `common` folder.
+
 3. Edit the `genomic_features` file under the genome folder ( like *dm3* or *mm9* ). See below:
+
 4. **piPipes** builds **bowtie** index of the **genome sequence** for _small RNA_, **STAR** index for _long RNA_ and **Bowtie2** index for _DNA_. The genome sequence is named `$GENOME.fa`.
+
 5. **piPipes** builds **bowtie** index of the **rRNA** for _small RNA_, **bowtie2** index for _normal RNA_. The rRNA sequence is named `rRNA.fa`.
+
 6. **piPipes** builds **bowtie** index of the **repBase/transposon/piRNA cluster** for _small RNA_. They are named `${GENOME}.repBase.fa` `${GENOME}.transposon.fa` and `${GENOME}.piRNAcluster.fa` respectively.
+
 7. **piPipes** builds **bowtie** index of the **transcriptome repBase piRNA cluster** for _small RNA_, **Bowtie2** index for _long RNA_, and use eXpress to quantify them with sam/bam as the input;
 
 #### **_common_** folder
