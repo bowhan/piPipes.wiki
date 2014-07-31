@@ -1,4 +1,4 @@
-# piPipes: RNA-seq pipeline
+# piPipes RNA-seq pipeline
 This document explains how to run the RNA-seq pipeline from **piPipes** and how to interpret the output.
 
 The RNA-seq pipeline contains two modes: single-sample mode and dual-sample mode. Please see the examples below.
@@ -20,15 +20,14 @@ fastq-dump -F --split-3 --gzip -A Zamore.RSQ.amyb_het.testis.14dpp.rep2 SRR76564
 # the two libraries are two replicates from the same genotype
 ```
 
-### Run the RNA-seq pipeline
-#### Check usage message
+### Check usage message
 ```bash
 piPipes rna
 # or
 piPipes rna -h
 ```
 
-#### Using default parameters
+### Using default parameters
 ```bash
 # -l: left read of  RNA-seq
 # -r: right read of RNA-seq
@@ -43,7 +42,7 @@ piPipes rna \
   2> Zamore.RSQ.amyb_het.testis.14dpp.rep1.stderr
 ```
 
-#### Debug mode with more information printed to stderr
+### Debug mode with more information printed to stderr
 ```bash
 piPipes_debug rna \
   -l Zamore.RSQ.amyb_het.testis.14dpp.rep1_1.fastq.gz \
@@ -54,7 +53,7 @@ piPipes_debug rna \
   2> Zamore.RSQ.amyb_het.testis.14dpp.rep1.stderr
 ```
 
-#### Run the pipeline with optional parameters
+### Run the pipeline with optional parameters
 ```bash
 # -l: left read of  RNA-seq
 # -r: right read of RNA-seq
@@ -378,6 +377,9 @@ amybHet14_vs_amybMut14.gene_transposon_cluster.abundance1.pdf
 # because we found that there are too many dots in the previous pdf and very hard to manipulate/view
 amybHet14_vs_amybMut14.gene_transposon_cluster.abundance2.pdf
 ```
+
+Please see example figures from the Github Wiki page or our manuscript.
+
 
 ##Flowchart and example figures from our manuscript
 ******

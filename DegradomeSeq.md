@@ -1,4 +1,4 @@
-# piPipes: Degradome/RACE/CAGE-seq pipeline
+# piPipes Degradome/RACE/CAGE-seq pipeline
 This document explains how to run the Degradome/RACE/CAGE-seq pipeline from **piPipes** and how to interpret the output.
 
 ## Example 1. Run single Degradome-seq library
@@ -21,15 +21,14 @@ fastq-dump -F -Z SRR363958 | \
   gzip > Pillai.SRA.wild_type.testis.adult.trimmed.fq.gz
 ```
 
-### Run the Degradome-seq pipeline
-#### Check usage message
+### Check usage message
 ```bash
 piPipes deg
 # or
 piPipes deg -h
 ```
 
-#### Using default parameters, without small RNA related analysis
+### Using default parameters, without small RNA related analysis
 ```bash
 # -i: input fastq or gzipped fastq for the degradome-seq (Single-End)
 # -g: use mouse genome mm9
@@ -43,7 +42,7 @@ piPipes deg \
   1> Pillai.CAGE.miwi_het.testis.adult.piPipes.stdout \
   2> Pillai.CAGE.miwi_het.testis.adult.piPipes.stderr
 ```
-#### Run the pipeline with small RNA analysis (recommended)
+### Run the pipeline with small RNA analysis (recommended)
 ```bash
 # run small RNA pipeline first
 # -i: input small RNA sequencing data in fastq or gzipped fastq format
@@ -266,6 +265,8 @@ Pillai.SRA.wild_type.testis.adult.trimmed.x_rRNA.x_hairpin.mm9v1.all.x_rpmk_MASK
 ```
 
 `pdfs/` contain the pdf outputs
+
+Please see example figures from the Github Wiki page or our manuscript.
 
 ##Flowchart and example figures from our manuscript
 ******

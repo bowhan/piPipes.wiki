@@ -1,4 +1,4 @@
-# piPipes: ChIP-seq pipeline
+# piPipes ChIP-seq pipeline
 This document explains how to run the ChIP-seq pipeline from **piPipes** and how to interpret the output.
 
 The ChIP-seq pipeline contains two modes: single-sample mode and dual-sample mode. Please see the examples below.
@@ -19,15 +19,14 @@ fastq-dump -F --split-3 --gzip -A Hannon.ChIP.input.nos_piwi   SRR646594
 fastq-dump -F --split-3 --gzip -A Hannon.ChIP.H3K9me3.nos_piwi SRR646595
 ```
 
-### Run the ChIP-seq pipeline
-#### Check usage message
+### Check usage message
 ```bash
 piPipes chip
 # or
 piPipes chip -h
 ```
 
-#### Using default parameters
+### Using default parameters
 ```bash
 # -l: left read of  ChIP-seq IP
 # -r: right read of ChIP-seq IP
@@ -48,7 +47,7 @@ piPipes chip \
   2> Hannon.ChIP.H3k9me3.nos_piwi.piPipes.stderr
 ```
 
-#### Run the pipeline with optional parameter
+### Run the pipeline with optional parameter
 ```bash
 # -x: extend this many nucleotide on both sides of genomic features for meta analysis
 # -M: Path to BED files for meta-plot analysis on user-defined regions.
@@ -210,6 +209,7 @@ differential_peaks_calling/
 aggregate_output/
 ```
 
+Please see example figures from the Github Wiki page or our manuscript.
 
 ##Flowchart and example figures from our manuscript
 ******
