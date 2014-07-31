@@ -5,24 +5,26 @@ The user will need to perform an **installation** step to download the files and
 ## To obtain piPipes
 To clone the directory from Github
 ```bash
+# enter your directory to store softwares
+# the genome sequence and annotations will be stored under the piPipes directory
+# so allow extra ~8.5 G for dm3 (fly), ~90 G for mm9 (mouse), ~131 G for hg19 (human)
 git clone git@github.com:bowhan/piPipes.git
 ```
-To make symbol links
+To make symbol links, so that you can find **piPipes** without typing the absolute path
 ``` bash
 # enter the piPipes directory
 ln -s piPipes $HOME/bin/piPipes
 ln -s piPipes_debug $HOME/bin/piPipes_debug
 ```
 **piPipes** has most of the third-party tools pre-compiled and included in the `bin` directory.
-
-However, there are some tools the user will need to install.
+However, there are some tools that we find them hard to ship and the user will need to install.
 ```bash
 # R
 # Please follow instructions on http://www.r-project.org/ to install R
 # if successfully installed:
 $ which Rscript
-/share/pkg/R/3.0.2/bin/Rscript
-# ! Note the newer version of R has a different behavior on read.table (). Please use version before R 3.1.0.
+~/bin/Rscript
+# ! Note the newer version of R has a different behavior for read.table (). Please use version earlier than R 3.1.0.
 # http://stackoverflow.com/questions/22962917/barplot-failure-in-r-3-1-0-read-csv-converting-what-should-be-numerics-to-facto/23225932#23225932
 
 
@@ -47,62 +49,83 @@ $ perl -MStatistics::Descriptive -e "print \"Installed.\\n\";"
 Installed.
 ```
 
-## To run the installation
+## To update piPipes
+```bash
+# enter the piPipe directory
+git pull
+```
+
+## Reinstall (start from scratch)
+```bash
+# enter the piPipe directory
+git reset --hard origin/master
+```
+
+## To install genome
 To install the genome in one step
 ```bash
 piPipes install -g dm3		# fly genome dm3
 piPipes install -g mm9		# mouse genome mm9
 piPipes install -g hg19		# human genome
 ```
-However, some computing clusters only have internet access on the 'head node', which should only be used to submit jobs. To separate downloading and preparation steps:
+However, many computing clusters only have internet access on the 'head node', which should only be used to submit jobs but not run jobs. To separate downloading and preparation steps:
 ```bash
 ## under the "head" node
 piPipes install -g dm3 -D
 # finish the work under computing node
 piPipes install -g dm3
-
 # Some steps take advantage of multiple CPUs, so providing more than one CPUs using `-c` might accelerate the installation process.
 piPipes install -g dm3 -c 8
 ```
+Notes:
 * piPipes uses `wget --continue` so the downloading will resume even if the installation is disrupted.
-* During the installation, the user will be prompted to define the length of siRNAs and piRNAs. Our lab uses 20-22 nt for fly/mouse siRNA, 23–29 nt for fly piRNA and 23–35 for mouse piRNA. The information is stored in `common/dm3/variables` files and users can change the values manually.
+* During the installation, the user will be prompted to define the length of siRNAs and piRNAs.
+Our lab uses 20-22 nt for fly/mouse siRNA, 23–29 nt for fly piRNA and 23–35 for mouse piRNA.
+This information is stored in `common/dm3/variables` files and users can change the values manually.
 
 ### Genome Assembly Supported
-Currently, _Drosophila melanogaster_ and _Mus Musculus_ piRNAs are the most well studied. **piPipes** is optimized for those two species (assembly version _dm3_ and _mm9_). For other organisms, due to either the relatively immature piRNA cluster annotation or the authors' poor knowledge, some functions may not be performed. But we really would like to cooperate with experts to make **piPipes** more generic in terms of the organism it supports.
+Currently, _Drosophila melanogaster_ and _Mus Musculus_ piRNAs are the most well studied.
+**piPipes** then is optimized for those two species (assembly version _dm3_ and _mm9_ from UCSC).
+For other organisms, due to either the relatively immature piRNA cluster annotation or the authors' poor knowledge, some functions may not be performed.
+But we really would like to cooperate with experts to make **piPipes** more generic in terms of the organism it supports. Please contact us if you would like to help.
 
 #### File organization
 All the files for a specific genome are stored under the `/path/to/piPipes/common/`. For example, fly files are stored under `/path/to/piPipes/common/dm3`.
-There are already some annotaion files, whose sizes are small enough to fit in Github, that come with piPipes. Most of them are in gziped BED format.
+There are already some annotation files, whose sizes are small enough, coming with piPipes. Most of them are in gziped BED format.
 
 ### dm3
-**piPipes** downloads the annotation from iGenome, which misses the **chrU** and **X-TAS**. **piPipes** then downloads **chrU.fa** from UCSC and put X-TAS.fa in the github repository due to its small size. **piPipes** ships with a few annotations bed and gtf files, mostly from [flyBase](http://flybase.org/).
+**piPipes** downloads the annotation from iGenome, which misses the **chrU** and **X-TAS**.
+**piPipes** thus downloads **chrU.fa** from UCSC, and put X-TAS.fa in the Github repository.
 
-For piRNA cluster annotation, **piPipes** uses the [Brennecke, et al., Cell, 2007](http://www.cell.com/fulltext/S0092-8674(0700257-7).
+For piRNA cluster annotation, **piPipes** uses the one from [Brennecke, et al., Cell, 2007](http://www.cell.com/fulltext/S0092-8674(0700257-7).
 
-For transposons, **piPipes** uses two annotations. One (_transposon_) from [flyBase](http://flybase.org/) and one _repBase_ from [repBase](http://www.girinst.org/repbase/). The _transposon_ annotation has been used in the Zamore Lab since [Li, et al., Cell, 2009](http://www.sciencedirect.com/science/article/pii/S0092867409004528).
+For transposons, **piPipes** uses two different annotations. One (_transposon_) from [flyBase](http://flybase.org/) and one _repBase_ from [repBase](http://www.girinst.org/repbase/).
+The _transposon_ annotation has been used in the Zamore Lab since [Li, et al., Cell, 2009](http://www.sciencedirect.com/science/article/pii/S0092867409004528).
+But the repBase annotation separated Long Terminal Repeat (LTR) of a retrotransposon from the middle part. So the LTR derived sequences do not become multi-mappers simply due to the presence of two LTR in a transposon sequence.
 
 ### mm9
 **piPipes** downloads the annotation from iGenome.
 
-**piPipes** uses the piRNA cluster annotation from [Li, et al., Mol Cell, 2013](http://www.sciencedirect.com/science/article/pii/S109727651300172X) and transposon annotation from repBase.
+**piPipes** uses the piRNA cluster annotation from [Li, et al., Mol Cell, 2013](http://www.sciencedirect.com/science/article/pii/S109727651300172X) and transposon annotation from [repBase](http://www.girinst.org/repbase/).
 
 ### hg19
 **piPipes** downloads the annotation from iGenome.
 
-**piPipes** uses the piRNA cluster annotation from [Rosenkranz, et al., BMC Bioinformatics, 2013](http://dx.doi.org/10.1186/1471-2105-13-5) and transposon annotation from repBase.
+**piPipes** uses the piRNA cluster annotation from [Rosenkranz, et al., BMC Bioinformatics, 2013](http://dx.doi.org/10.1186/1471-2105-13-5) and transposon annotation from [repBase](http://www.girinst.org/repbase/).
 
 
 ### other genomes
 In order for **piPipes** to perform its full function on other genomes, following steps should be completed:
-1.	piRNA cluster annotation
+1. Annotate piRNA cluster
 
-Run `proTRAC` or `piClust` to get piRNA cluster annotation in BED format.
+Run `proTRAC` or `piClust` to produce piRNA cluster annotation.
 
 Rosenkranz D and Zischler H. 2012. proTRAC--a software for probabilistic piRNA cluster detection, visualization and analysis. *BMC Bioinformatics* 13: 5.
 
 Jung, I., Park, J. C. & Kim, S. piClust: A density based piRNA clustering algorithm. *Comput Biol Chem* (2014).
 
-2.	get gene structure annotations from UCSC table browser or through the mySQL interface. We have already included those files for many organisms in the `common` folder.
+2. Get gene structure annotations from UCSC table browser or through the mySQL interface.
+We have already included those files for many organisms in the `common` folder.
 
 3. Edit the `genomic_features` file under the genome folder ( like *dm3* or *mm9* ). See below:
 

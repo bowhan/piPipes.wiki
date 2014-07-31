@@ -135,7 +135,7 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.al.insert
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.insert
 ```
 
-`rRNA_mapping/` contains information on rRNA mapping. **piPipes** removes reads mappable to rRNA first since rRNA has been known to be the main source of contamination in small RNA, especially fly 2S that is 30 nt and easily cloned.
+`rRNA_mapping/` contains **species** information on rRNA mapping. **piPipes** removes reads mappable to rRNA first since rRNA has been known to be the main source of contamination in small RNA, especially fly 2S that is 30 nt and easily cloned.
 
 **However, it has been reported that small RNAs can be produced from tRNA and snoRNA. Thus tRNAs and snoRNAs are not included here.
 If the user would like to remove them as well, provide their Fasta file and feed it to piPipes by `-P`
