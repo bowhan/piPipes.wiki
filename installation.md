@@ -147,6 +147,51 @@ For transposons, **piPipes** uses two different annotations. One (_transposon_) 
 The _transposon_ annotation has been used in the Zamore Lab since [Li, et al., Cell, 2009](http://www.sciencedirect.com/science/article/pii/S0092867409004528).
 But the repBase annotation separated Long Terminal Repeat (LTR) of a retrotransposon from the middle part. So the LTR derived sequences do not become multi-mappers simply due to the presence of two LTR in a transposon sequence.
 
+### dm6
+**piPipes** has incorporated the new assembly of [fruitfly genome release 6](http://flybase.org/static_pages/feature/previous/articles/2014_07/FB2014_04.html).
+
+Since it was just released (July 2014), iGenome or UCSC has not incorporated it. We used most annotation from flyBase. Several major changes:
+
+1.piRNA cluster
+
+Using the [converter tool](https://github.com/FlyBase/bulkfile-scripts/blob/master/dmel_r5_to_r6/dmel_r5_to_r6_converter.pl) provided by flyBase, we tried to make
+the new annotation of piRNA clusters. However, 46 clusters cannot be successfully found in the new assembly, mostly due to **"maps to more than one scaffold".**
+
+We now only keep the 96 ones that can be successfully mapped. But we are planning to use new data (higher depth) to annotate new cluster.
+
+For more information, please read file `common/dm6/Brennecke.piRNAcluster.bed6.converted.failed`
+
+2.Repeat Masker
+
+We ran repeat masker again using the following parameter to identify transposon site.
+
+Note that by providing `-species drosophila`, we were using the transposon sequences from repBase instead of the sequences from flyBase.
+```bash
+RepeatMasker \
+	-e crossmatch \
+	-pa 8 \
+	-s \
+	-low \
+	-species drosophila \
+	-dir repeat_masker_output \
+	-gff \
+	$DM6_GENOME_FA
+```
+
+3.GTF file
+
+The gtf file obtained from flyBase `ftp://ftp.flybase.net/releases/FB2014_04/dmel_r6.01/gtf/dmel-all-r6.01.gtf.gz` cannot be correctly processed by `gtfToGenePred` from kent tools, due to
+
+```bash
+invalid gffGroup detected on line: 3R	FlyBase	CDS	21375060	21375912	3.000000	-	0	gene_id "FBgn0002781"; transcript_id "FBtr0084081";
+GFF/GTF group FBtr0084081 on 3R+, this line is on 3R-, all group members must be on same seq and strand
+```
+We thus removed all the problematic `mdg4` annotations.
+```bash
+grep -v mdg4 ...
+```
+
+
 ### mm9
 **piPipes** downloads the annotation from [iGenome](http://support.illumina.com/sequencing/sequencing_software/igenome.ilmn).
 
