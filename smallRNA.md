@@ -8,8 +8,6 @@ This small RNA pipeline contains two modes: single-sample mode and dual-sample m
 
 Single-sample mode provides analysis on single library and dual-sample mode offers side-by-side comparison between two libraries.
 
-Please see the examples below.
-
 ## Example 1. Run single small RNA library
 ### Install the fly _dm3_ genome, if you haven't done so
 ```bash
@@ -17,9 +15,14 @@ Please see the examples below.
 # You will be prompted to define the length of siRNA and piRNA.
 # For fly, our lab uses 20-22 nt for siRNAs and 23-29 nt for piRNAs.
 piPipes install -g dm3
+
+# if you would like to try the new BDGP6 assembly, then
+piPipes install -g dm6
+
 ```
 
 ### Download small RNA data from SRA and remove adaptors
+In this example, we used `fastq-dump` to obtain the data from [NCBI SRA](http://www.ncbi.nlm.nih.gov/sra) and `cutadapt` to remove adaptors.
 The user does not need to use these two specific programs.
 As soon as the adaptors are removed, it should be fine.
 Compressing the Fastq file is also optional. **piPipes** generally can takes gzipped file as input.
@@ -32,24 +35,22 @@ fastq-dump -F -Z SRR010951 | \
 cutadapt -a TCGTATGCCG -O 6 -m 18 --discard-untrimmed - | \
 gzip > Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz
 
-# Note: We used the escape symbol \ throughout this document for clarity purpose, so that we can
-# break the command into  multiple lines. And also because Markdown language does not do text-wrap
-# for codes. You can remove the \ symbol and put everything on one line, like
+# Note: We used the escape symbol \ throughout this document for clarity purpose (So that we can
+# break the command into multiple lines. And also because Markdown language does not do text-wrap
+# for codes)/ You can remove the \ symbol and put everything on one line, like
 fastq-dump -F -Z SRR010951 | cutadapt -a TCGTATGCCG -O 6 -m 18 --discard-untrimmed - | gzip > ...
 ```
 
 ### Check usage message
-
 ```bash
 piPipes small -h
 ```
 
 ### Using default parameters
-
 ```bash
 # -i: input file, fastq file with barcodes/adaptors removed, can be compressed by gzip.
 # -g: genome (dm3) to use. Need the genome dm3 to be installed first
-# -o: output directory. optional, if not provided, will use current working directory
+# -o: output directory (optional) If not provided, will use current working directory
 # 1>: write the STDOUT to this file (optional)
 # 2>: write the STDERR to this file (optional)
 piPipes small \
@@ -74,30 +75,34 @@ piPipes_debug small \
 ```bash
 # Additional parameter:
 # -N: Reads used to normalize library;
-#  for un-oxidized library, we recommend to use miRNA;
-#  for oxidized library, we recommend to use uniqueXmiRNA (unique genomic mappers
-#  excluding miRNA and rRNA) or siRNA (non-transposon derived siRNA,
-#  including cis-NATs and structural loci, this one is fly only)
+#  for un-oxidized library, we recommend to use "miRNA";
+#  for oxidized library, we recommend to use "uniqueXmiRNA" (unique genomic mappers
+#  excluding miRNA and rRNA) or "siRNA" (non-transposon derived siRNA,
+#  including cis-NATs and structural loci, this one is 'dm3' only)
+#  Note that you can try multiple normalization methods for the same file using the same
+#  output path, the outputs won't overwrite each other.
+#  And the common steps will not ran. But don't run them simultaneously: run the second one
+#  after the first one finish.
+#  However, if you use different output directory, you can run them simultaneously.
 
-# -c: number of CPU to use; use multiple CPUs will significantly improve the speed
+# -c: number of CPU to use; use multiple CPUs will significantly improve the speed.
 
 # -P: A list of Fasta files, delimited by comma, used to do pre-genomic mapping and analysis.
-#  For example here: after removing reads mappable to rRNA and miRNA hairpin, reads are mapped to
+#  In this example: after removing reads mappable to rRNA and miRNA hairpin, reads are mapped to
 #  miniWhite sequence first. Only the non-miniWhite-mappers are mapped to virus sequence.
 #  And only the non-miniWhite, non-virus mappers will be used in the genome mapping
-#  and further analysis.
+#  and further analysis. A few analysis will be done for miniWhite and virus mappers.
 
 # -O: A list of Fasta files, delimited by comma, used to do post-genomic mapping and analysis.
 #  For example here: after removing reads mappable rRNA, miRNA hairpin and genome, reads are mapped
 #  to gfp sequence first. Only the non-genome non-gfp mappers are mapped to
-#  luciferase sequence.
+#  luciferase sequence. A few analysis will be done for miniWhite and virus mappers.
 
-# For -P and -O: if more than one sequences are stored in one Fasta file, they will
-# be treated equally. Please only use letters and numbers as filename.
-
-# USE $HOME instead of ~ to indicate the home directory. Because ~ is not properly
-# expanded BEFORE piPipes can even see it, unless present at the beginning of a string.
-
+# For -P and -O:
+# (1) If more than one sequences are stored in each Fasta file, they will be treated equally.
+# (2) Please only use letters and numbers as filename.
+# (3) Use $HOME instead of ~ to indicate the home directory. Unless present at the
+# beginning of a string, ~ is not properly expanded BEFORE piPipes can even see it
 piPipes small \
 	-i Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz \
 	-g dm3 \
@@ -155,12 +160,11 @@ especially fly 2S that is 30 nt and easily gets cloned.
 
 Note: it has been reported that small RNAs can be produced from tRNA and snoRNA.
 Thus tRNAs and snoRNAs are not included here.
-However, If the user would like to remove them as well, provide their Fasta file and feed it to piPipes by `-P`
+However, If the user would like to remove them (or whatever sequence), provide their sequences in a Fasta file and feed it to piPipes by `-P`.
 
 ```bash
 # since we already compiled reads with the same sequence, shown here are species information
 # the reads information can be found in Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats
-
 cat Zamore.SRA.ago3_het.ox.ovary.trimmed.rRNA.log
 # reads processed: 755156
 # reads with at least one reported alignment: 31350 (4.15%)
@@ -178,7 +182,7 @@ Reported 31350 alignments to 1 output stream(s)
 # the filename v0m1 indicate the bowtie mapping parameter -v 0 -m 1, meaning
 #	no mismatch allowed and only report unique mappers
 # Note that if mismatch is allowed, sequence with sequencing error will be a different species
-# and occupy a different line, even thought the first 3 field and strand can be the same
+# and occupy a different line, even thought the first 3 field and field 6 (strand) can be the same
 $ head -3 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.hairpin.v0m1.bed2
 dme-mir-284	9	28	1	1	+	CCTGGAATTAAGTTGACTG
 dme-mir-283	56	82	1	1	+	TATGAAACACTCGGAATTTCAGTTGG
@@ -374,7 +378,7 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0.unique.bed2.+hairpin
 # those figures can also be found in small_RNA_pipeline.1.0.0.pdf
 Zamore.SRA.ago3_het.ox.ovary.trimmed.features.pdf
 
-# Summary for genomic mapping  
+# Summary for genomic mapping. Please see the Wiki or our paper for explanation.
 Zamore.SRA.ago3_het.ox.ovary.trimmed.piPipes.small_RNA_pipeline.1.0.0.pdf
 
 # mapping signal across different sequences by direct mapping
@@ -383,8 +387,8 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.repBase.pdf
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.piRNAcluster.pdf
 ```
 
-## Example 2. Run dual sample mode to compare small RNA libraries from two samples
-### Run single sample mode for each library first
+## Example 2. Run dual-sample mode to compare small RNA libraries from two samples
+### Run single-sample mode for each library first
 ```bash
 fastq-dump -F -Z SRR010951 | \
 	cutadapt -a TCGTATGCCG -O 6 -m 18 --discard-untrimmed - | \
@@ -407,11 +411,11 @@ piPipes small \
 	2> Zamore.SRA.ago3_mut.ox.ovary.piPipes.stderr
 ```
 
-### Run dual sample mode
+### Run dual-sample mode
 ```bash
-#	-a: directory with output from single sample mode
-# -b: directory with output from single sample mode
-# -g: dm3
+#	-a: directory with output from single-sample mode
+# -b: directory with output from single-sample mode
+# -g: dm3 genome
 # -o:	output directory
 # -A:	Sample name for sample #1
 # -B:	Sample name for sample #2
@@ -430,13 +434,13 @@ piPipes small2 \
 The output folder should contain following folders
 ```bash
 # microRNA comparison
-hairpin_compare
+hairpin_compare/
 # transposon comparison
-transposon_abundance
+transposon_abundance/
 # piRNA cluster comparison
-piRNA_cluster_abundance
+piRNA_cluster_abundance/
 # PDF output
-pdfs
+pdfs/
 ```
 
 `hairpin_compare/`

@@ -1,8 +1,10 @@
 # piPipes installation and genome preparation
-
+This document explains how to obtain **piPipes** from Github and how to install genome files.
 
 ## To obtain piPipes
-To clone the directory from Github
+### From Github
+To clone the directory from Github. You will need to have `git` installed on your system.
+If not, you will need to download git [here](http://git-scm.com/).
 ```bash
 # enter your directory to store softwares
 # the genome sequence and annotations will be stored under the piPipes directory
@@ -10,7 +12,12 @@ To clone the directory from Github
 git clone git@github.com:bowhan/piPipes.git
 ```
 
-Basic directory structure:
+### From release page
+Alternatively, you can obtain **piPipes** from its [release page](https://github.com/bowhan/piPipes/releases). Note that you will
+not be able to easily make upgrade without `git`.
+
+
+### Basic directory structure:
 ```bash
 |-- piPipes/ # directory
 |   |-- piPipes # main bash script to run
@@ -37,22 +44,31 @@ Basic directory structure:
 |           |-- Brennecke.piRNAcluster.bed6.gz # one the the annotation file, in bed format
 |           |-- BowtieIndex/
 |           |-- ...
+|       |-- dm6/
+|       |-- hg19/
 |       |-- genome_supported.txt # storing the names of genome that has been installed
 |       |-- RepBase19.02.fasta.tar.gz # transposon consensus sequences from repBase
 |       |-- reformat_repBase_for_eXpress.sh # eXpress only takes the first token of Fasta name...
 ```
 
-To make symbol links, so that you can find **piPipes** without explicitly typing the absolute path
+### Set up
+To make symbol links to **piPipes** main script, so that you can find **piPipes** without explicitly typing the absolute path
 ``` bash
 # enter the piPipes directory
 ln -s piPipes $HOME/bin/piPipes
 ln -s piPipes_debug $HOME/bin/piPipes_debug
+# if successfully done, when you type:
+$ which piPipes
+~/bin/piPipes
 ```
 
-**piPipes** has most of the third-party tools pre-compiled and included in the `bin` directory.
-However, there are some tools that we find them hard to ship so the user will need to install if haven't done so.
+### Other softwares
+**piPipes** has most of the third-party tools pre-compiled and included in the `bin` directory. They will be automatically found when
+you run **piPipes**. To avoid mixing them with your own versions, we do not recommend to add `/piPipes/bin` to the `$PATH`.
+
+**However, there are some tools that we find them hard to ship so the user will need to install if haven't done so.**
 ```bash
-# R
+# 1. R
 # Please follow instructions on http://www.r-project.org/ to install R
 # if successfully installed:
 $ which Rscript
@@ -62,7 +78,7 @@ $ which Rscript
 # http://stackoverflow.com/questions/22962917/barplot-failure-in-r-3-1-0-read-csv-converting-what-should-be-numerics-to-facto/23225932#23225932
 
 
-# HTSeq-count
+# 2. HTSeq-count
 # Please follow instructions on http://www-huber.embl.de/users/anders/HTSeq/doc/install.html
 # to install HTSseq-count
 # if successfully installed:
@@ -70,7 +86,7 @@ $ which htseq-count
 ~/bin/htseq-count
 
 
-# Macs2
+# 3. MACS2
 # Please follow instructions on https://github.com/taoliu/MACS/blob/master/INSTALL.rst
 # to install MACS2
 # if successfully installed:
@@ -78,7 +94,7 @@ $ which macs2
 ~/bin/macs2
 
 
-# Perl Module Statistics::Descriptive; install it through
+# 4. Perl Module Statistics::Descriptive; install it through
 cpan Statistics::Descriptive
 # if successfully installed:
 $ perl -MStatistics::Descriptive -e "print \"Installed.\\n\";"
@@ -87,12 +103,14 @@ Installed.
 
 ### To update piPipes
 ```bash
+# if you have git
 # enter the piPipe directory
 git pull
 ```
 
 ### Reinstall (start from scratch)
 ```bash
+# if you have git
 # enter the piPipe directory
 git reset --hard origin/master
 ```
@@ -102,11 +120,12 @@ piPipes provides a uniform interface for different organisms/genomes. Due to the
 and annotation files have to be downloaded.
 The user will need to perform an **installation** to download the files and prepare them for other pipelines.
 
-To install the genome in one step
+To install a specific genome in one step
 ```bash
-piPipes install -g dm3		# fly genome dm3
-piPipes install -g mm9		# mouse genome mm9
-piPipes install -g hg19		# human genome
+piPipes install -g dm3    # fly genome dm3
+piPipes install -g dm6    # fly genome new release, BDGP6
+piPipes install -g mm9    # mouse genome mm9
+piPipes install -g hg19   # human genome hg19
 ```
 
 Many computing clusters only have internet access on the 'head node', which should only be used to submit jobs but not run jobs.
@@ -121,7 +140,7 @@ piPipes install -g dm3
 piPipes install -g dm3 -c 8
 ```
 Notes:
-* piPipes uses `wget --continue` so the downloading will resume even if the installation is disrupted.
+* piPipes uses `wget --continue` so downloading will resume if the installation is disrupted.
 * piPipes also only runs steps that haven't succeeded
 * During the installation, the user will be prompted to define the length of siRNAs and piRNAs.
 Our lab uses 20-22 nt for fly/mouse siRNA, 23–29 nt for fly piRNA and 23–35 for mouse piRNA.
@@ -147,10 +166,15 @@ For transposons, **piPipes** uses two different annotations. One (_transposon_) 
 The _transposon_ annotation has been used in the Zamore Lab since [Li, et al., Cell, 2009](http://www.sciencedirect.com/science/article/pii/S0092867409004528).
 But the repBase annotation separated Long Terminal Repeat (LTR) of a retrotransposon from the middle part. So the LTR derived sequences do not become multi-mappers simply due to the presence of two LTR in a transposon sequence.
 
-### dm6
+### BDGP6 (Berkeley Drosophila Genome Project Release 6)
 **piPipes** has incorporated the new assembly of [fruitfly genome release 6](http://flybase.org/static_pages/feature/previous/articles/2014_07/FB2014_04.html).
 
-Since it was just released (July 2014), iGenome or UCSC has not incorporated it. We used most annotation from flyBase. Several major changes:
+```bash
+# to install the new release
+piPipes install -g dm6
+```
+
+Since it was just released (July 2014), iGenome or UCSC has not incorporated it. We used most annotation files from flyBase. Several notes:
 
 1.piRNA cluster
 
@@ -163,34 +187,54 @@ For more information, please read file `common/dm6/Brennecke.piRNAcluster.bed6.c
 
 2.Repeat Masker
 
-We ran repeat masker again using the following parameter to identify transposon site.
+We ran [repeatMasker](http://www.repeatmasker.org/) again using the following parameter to identify transposon site.
 
 Note that by providing `-species drosophila`, we were using the transposon sequences from repBase instead of the sequences from flyBase.
 ```bash
+# using flyBase transposon sequences
 RepeatMasker \
-	-e crossmatch \
-	-pa 8 \
+	-pa 24 \
+	-s \
+	-low \
+	-lib dmel-all-transposon-r6.01.fasta \
+	-gff dmel-all-chromosome-r6.01.fasta \
+	1> flyBase.stdout \
+	2> flyBase.stderr
+# using repBase
+RepeatMasker \
+	-pa 24 \
 	-s \
 	-low \
 	-species drosophila \
-	-dir repeat_masker_output \
-	-gff \
-	$DM6_GENOME_FA
+	-gff dmel-all-chromosome-r6.01.fasta \
+	1> repBase.stdout \
+	2>repBase.stderr
 ```
 
 3.GTF file
 
 The gtf file obtained from flyBase `ftp://ftp.flybase.net/releases/FB2014_04/dmel_r6.01/gtf/dmel-all-r6.01.gtf.gz` cannot be correctly processed by `gtfToGenePred` from kent tools, due to
-
+the presence of "trans-splicing" of `mdg4`.
 ```bash
 invalid gffGroup detected on line: 3R	FlyBase	CDS	21375060	21375912	3.000000	-	0	gene_id "FBgn0002781"; transcript_id "FBtr0084081";
 GFF/GTF group FBtr0084081 on 3R+, this line is on 3R-, all group members must be on same seq and strand
-```
-We thus removed all the problematic `mdg4` annotations.
-```bash
-grep -v mdg4 ...
-```
+# the rest trans-splicing ones include
 
+FBtr0084079
+FBtr0084080
+FBtr0084081
+FBtr0084082
+FBtr0084083
+FBtr0084084
+FBtr0084085
+FBtr0307759
+FBtr0307760
+
+```
+We thus removed all the `mdg4` annotations.
+```bash
+grep -v mdg4
+```
 
 ### mm9
 **piPipes** downloads the annotation from [iGenome](http://support.illumina.com/sequencing/sequencing_software/igenome.ilmn).
@@ -229,7 +273,7 @@ mm9
 dm3
 ```
 
-3.Edit the `genomic_features` file under the genome folder ( like *dm3* or *mm9* ). See below:
+3.Edit the `genomic_features` file under the genome folder ( like *dm3* or *mm9* ). See below.
 
 4.The genome sequence should be provided and named as `$GENOME.fa`.
 **piPipes** builds **bowtie** index of the **genome sequence** for _small RNA pipeline_, **STAR** index for _RNA-seq and degradome pipeline_ and **Bowtie2** index for _Genome-seq pipeline_.
@@ -240,7 +284,7 @@ dm3
 6.The transposon consensus sequence should be provided and named as `${GENOME}.repBase.fa`.
 **piPipes** builds **bowtie** index of the **repBase/transposon/piRNA cluster** for _small RNA_.
 
-#### **_common_** folder
+#### _common_ folder
 **piPipes** downloads annotations from **[iGenome](http://support.illumina.com/sequencing/sequencing_software/igenome.ilmn) (UCSC version)**, which usually includes **genomic sequence (fasta)**, **rRNA (fasta)**, **transcriptome (gtf)** to be used by piPipes.
 **piPipes** includes the **repBase(fasta)** in the github for _dm3_ and _mm9_. For other genomes, please retrieve the `repBase.fa` and name it `${GENOME}.repBase.fa` in the `common/${GENOME}` directory.
 For example, run
