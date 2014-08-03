@@ -16,41 +16,6 @@ git clone git@github.com:bowhan/piPipes.git
 Alternatively, you can obtain **piPipes** from its [release page](https://github.com/bowhan/piPipes/releases). Note that you will
 not be able to easily make upgrade without `git`.
 
-
-### Basic directory structure:
-```bash
-|-- piPipes/ # directory
-|   |-- piPipes # main bash script to run
-|   |-- piPipes_debug # main bash script to run, debug mode
-|   |-- bin/ # binrary executables
-|       |-- piPipes_smallRNA.sh # smallRNA seq pipeline, single sample mode
-|       |-- piPipes_smallRNA2.sh # smallRNA seq pipeline, dual sample mode
-|       |-- piPipes_RNASeq.sh # RNA-seq pipeline, single sample mode
-|       |-- piPipes_RNASeq2.sh # RNA-seq pipeline, dual sample mode
-|       |-- piPipes_DegradomeSeq.sh # Degradome-seq pipeline
-|       |-- piPipes_ChIPSeq.sh # ChIP-seq pipeline, single sample mode
-|       |-- piPipes_ChIPSeq2.sh # ChIP-seq pipeline, dual sample mode
-|       |-- piPipes_GenomeSeq.sh # Genomic Seq pipeline
-|       |-- ... # binaries like bowtie, STAR, cufflinks ...
-|   |-- src/ # source codes
-|       |-- bed2_to_bedGraph.cpp # piPipes source codes
-|       |-- third_party/ # source codes of other tools; use this if the precompiled ones don't work
-|       |-- ...
-|   |-- common/ # where annotations and sequences been stored
-|       |-- mm9/
-|       |-- dm3/
-|           |-- dm3.fa # genome sequence
-|           |-- genomic_features # very important configuration file, see below
-|           |-- Brennecke.piRNAcluster.bed6.gz # one the the annotation file, in bed format
-|           |-- BowtieIndex/
-|           |-- ...
-|       |-- dm6/
-|       |-- hg19/
-|       |-- genome_supported.txt # storing the names of genome that has been installed
-|       |-- RepBase19.02.fasta.tar.gz # transposon consensus sequences from repBase
-|       |-- reformat_repBase_for_eXpress.sh # eXpress only takes the first token of Fasta name...
-```
-
 ### Set up
 To make symbol links to **piPipes** main script, so that you can find **piPipes** without explicitly typing the absolute path
 ``` bash
@@ -140,8 +105,14 @@ piPipes install -g dm3
 piPipes install -g dm3 -c 8
 ```
 Notes:
+
+
 * piPipes uses `wget --continue` so downloading will resume if the installation is disrupted.
+
+
 * piPipes also only runs steps that haven't succeeded
+
+
 * During the installation, the user will be prompted to define the length of siRNAs and piRNAs.
 Our lab uses 20-22 nt for fly/mouse siRNA, 23–29 nt for fly piRNA and 23–35 for mouse piRNA.
 This information is stored in `common/dm3/variables` files and users can change the values manually later.
@@ -283,6 +254,40 @@ dm3
 
 6.The transposon consensus sequence should be provided and named as `${GENOME}.repBase.fa`.
 **piPipes** builds **bowtie** index of the **repBase/transposon/piRNA cluster** for _small RNA_.
+
+### Basic piPipes directory structure
+```bash
+|-- piPipes/ # top directory
+|   |-- piPipes # main bash script to run
+|   |-- piPipes_debug # main bash script to run, debug mode
+|   |-- bin/ # binrary executables
+|       |-- piPipes_smallRNA.sh # smallRNA seq pipeline, single sample mode
+|       |-- piPipes_smallRNA2.sh # smallRNA seq pipeline, dual sample mode
+|       |-- piPipes_RNASeq.sh # RNA-seq pipeline, single sample mode
+|       |-- piPipes_RNASeq2.sh # RNA-seq pipeline, dual sample mode
+|       |-- piPipes_DegradomeSeq.sh # Degradome-seq pipeline
+|       |-- piPipes_ChIPSeq.sh # ChIP-seq pipeline, single sample mode
+|       |-- piPipes_ChIPSeq2.sh # ChIP-seq pipeline, dual sample mode
+|       |-- piPipes_GenomeSeq.sh # Genomic Seq pipeline
+|       |-- ... # binaries like bowtie, STAR, cufflinks ...
+|   |-- src/ # source codes
+|       |-- bed2_to_bedGraph.cpp # piPipes source codes
+|       |-- third_party/ # source codes of other tools; use this if the precompiled ones don't work
+|       |-- ...
+|   |-- common/ # where annotations and sequences been stored
+|       |-- mm9/
+|       |-- dm3/
+|           |-- dm3.fa # genome sequence
+|           |-- genomic_features # very important configuration file, see below
+|           |-- Brennecke.piRNAcluster.bed6.gz # one the the annotation file, in bed format
+|           |-- BowtieIndex/
+|           |-- ...
+|       |-- dm6/
+|       |-- hg19/
+|       |-- genome_supported.txt # storing the names of genome that has been installed
+|       |-- RepBase19.02.fasta.tar.gz # transposon consensus sequences from repBase
+|       |-- reformat_repBase_for_eXpress.sh # eXpress only takes the first token of Fasta name...
+```
 
 #### _common_ folder
 **piPipes** downloads annotations from **[iGenome](http://support.illumina.com/sequencing/sequencing_software/igenome.ilmn) (UCSC version)**, which usually includes **genomic sequence (fasta)**, **rRNA (fasta)**, **transcriptome (gtf)** to be used by piPipes.

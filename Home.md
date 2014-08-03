@@ -7,12 +7,12 @@ Please see the [main page](http://bowhan.github.io/piPipes/) for a brief introdu
 
 [piPipes installation and genomes preparation](wiki/installation)
 
-[Small RNA pipeline](wiki/smallRNA)
+[Small RNA pipeline](wiki/smallRNA-seq)
 
-[RNA-seq pipeline](wiki/RNASeq)
+[RNA-seq pipeline](wiki/RNA-seq)
 
-[CAGE-seq/Degradome-seq/RACE pipeline](wiki/DegradomeSeq)
+[CAGE-seq/Degradome-seq/RACE pipeline](wiki/Degradome-seq)
 
-[ChIP-seq pipeline](wiki/ChIPSeq)
+[ChIP-seq pipeline](wiki/ChIP-seq)
 
-[Genome-seq pipeline](wiki/GenomeSeq)
+[Genome-seq pipeline](wiki/Genome-seq)
