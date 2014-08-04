@@ -85,7 +85,7 @@ piPipes deg \
 ```
 
 ### Interpretation of the output files
-The output directory should contain following folders and files
+The output directory should contain the following folders and files:
 ```bash
 cufflinks_output/
 htseq_count/
@@ -160,7 +160,7 @@ chr1	100184297	100184402	28	1.55263279999999959102	+	100184297	100184402	9	1	105
 chr1	100187852	100187957	1	0.0151515000000000000374	+	100187852	100187957	10	1	105	0
 ```
 
-`bedtools_count/` contains nucleotide percentage surrounding different genomic features. If small RNA data is provided, the pipeline also calculate the "cis Ping-Pong" signature between small RNA and degradome.
+`bedtools_count/` contains nucleotide percentage surrounding different genomic features. If small RNA data is provided, the pipeline also calculates the "cis Ping-Pong" signature between small RNA and degradome.
 See the `pdfs/` folder for the figure output.
 ```bash
 # the data are used to draw percentage plots in pdfs folder
@@ -170,7 +170,7 @@ Pillai.CAGE.miwi_het.testis.adult.fastq.gz.x_rRNA.mm9.sorted.noS.all.x_rpmk_MASK
 Pillai.CAGE.miwi_het.testis.adult.fastq.gz.x_rRNA.mm9.sorted.noS.all.x_rpmk_MASK.bed12.intersect_with_Zamore_NR_EXON.species.5end_60.percentage
 ```
 
-`bigWig/` contains bigWig files can be used in [UCSC genome browser](http://genome.ucsc.edu/).
+`bigWig/` contains bigWig files that can be used in [UCSC genome browser](http://genome.ucsc.edu/).
 
 `summaries/` contains summary files with statistics on different genomic feature
 ```bash
@@ -202,7 +202,7 @@ params.xprs
 ```
 
 `bowtie_index/` contains `bowtie` index build from degradome reads themselves or the sequence retrieved from the genome surrounding the 5' end of degradome reads.
-They are used as index for small RNA mapping. The coordinates tell the relative distance between small RNA and degradome.
+They are used as an index for small RNA mapping. The coordinates tell the relative distance between small RNA and degradome.
 ```bash
 # index was build from the degradome directly; if paired-end is used, only the \1 read is used.
 Pillai.CAGE.miwi_het.testis.adult.fastq.gz.4.ebwt

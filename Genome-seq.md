@@ -64,7 +64,7 @@ piPipes dna \
 ```
 
 ### Interpretation of the output files
-The output should contain the following directories
+The output should contain the following directories:
 ```bash
 mrFast_VariationHunter_output/
 bigWig/
@@ -98,18 +98,18 @@ Theurkauf.GSQ.w1xHar.21day.2_sequence.sai
 Theurkauf.GSQ.w1xHar.21day.bwa-aln.sorted.bam
 Theurkauf.GSQ.w1xHar.21day.bwa-aln.sorted.bam.bai
 ```
-`bigWig/` directory contains files can be used by [UCSC genome browser](http://genome.ucsc.edu/).
+`bigWig/` directory contains files that can be used by [UCSC genome browser](http://genome.ucsc.edu/).
 ```bash
 Theurkauf.GSQ.w1xHar.21day.dm3.bwa-mem.sorted.bigWig
 ```
 
-`TEMP_output/` contains output by [TEMP](http://zlab.umassmed.edu/TEMP/)
-This is the algorithm used in
+`TEMP_output/` contains output by [TEMP](http://zlab.umassmed.edu/TEMP/).
+This is the algorithm used in:
 
 Adaptation to P element transposon invasion in Drosophila melanogaster. *Cell*. 2011 Dec 23;147(7):1551-63.
 
 If feeding this pipeline with `-e` option and a Fasta file, `TEMP` will be used to locate the insertion of this sequence in the genome.
-Our lab constantly use this function to map transgene insertion site.
+Our lab constantly uses this function to map transgene insertion site.
 ```bash
 # intermediates files
 dm3.repBase.fa

@@ -14,10 +14,10 @@ git clone git@github.com:bowhan/piPipes.git
 
 ### From release page
 Alternatively, you can obtain **piPipes** from its [release page](https://github.com/bowhan/piPipes/releases). Note that you will
-not be able to easily make upgrade without `git`.
+not be able to easily make upgrades without `git`.
 
 ### Set up
-To make symbol links to **piPipes** main script, so that you can find **piPipes** without explicitly typing the absolute path
+To make symbol links to **piPipes** main script, so that you can find **piPipes** without explicitly typing the absolute path:
 ``` bash
 # enter the piPipes directory
 ln -s piPipes $HOME/bin/piPipes
@@ -85,7 +85,7 @@ piPipes provides a uniform interface for different organisms/genomes. Due to the
 and annotation files have to be downloaded.
 The user will need to perform an **installation** to download the files and prepare them for other pipelines.
 
-To install a specific genome in one step
+To install a specific genome in one step:
 ```bash
 piPipes install -g dm3    # fly genome dm3
 piPipes install -g dm6    # fly genome new release, BDGP6
@@ -133,7 +133,7 @@ There are already some annotation files, whose sizes are small enough, coming wi
 
 For piRNA cluster annotation, **piPipes** uses the one from [Brennecke, et al., Cell, 2007](http://www.cell.com/fulltext/S0092-8674\(0700257-7).
 
-For transposons, **piPipes** uses two different annotations. One (_transposon_) from [flyBase](http://flybase.org/) and one _repBase_ from [repBase](http://www.girinst.org/repbase/).
+For transposons, **piPipes** uses two different annotations. _transposon_ sequences are from [flyBase](http://flybase.org/) and _repBase_ sequences are from [repBase](http://www.girinst.org/repbase/).
 The _transposon_ annotation has been used in the Zamore Lab since [Li, et al., Cell, 2009](http://www.sciencedirect.com/science/article/pii/S0092867409004528).
 But the repBase annotation separated Long Terminal Repeat (LTR) of a retrotransposon from the middle part. So the LTR derived sequences do not become multi-mappers simply due to the presence of two LTR in a transposon sequence.
 
@@ -145,14 +145,14 @@ But the repBase annotation separated Long Terminal Repeat (LTR) of a retrotransp
 piPipes install -g dm6
 ```
 
-Since it was just released (July 2014), iGenome or UCSC has not incorporated it. We used most annotation files from flyBase. Several notes:
+Since it was just released (July 2014), iGenome or UCSC has not incorporated it. We used most of the annotation files from flyBase. Several notes:
 
 1.piRNA cluster
 
 Using the [converter tool](https://github.com/FlyBase/bulkfile-scripts/blob/master/dmel_r5_to_r6/dmel_r5_to_r6_converter.pl) provided by flyBase, we tried to make
 the new annotation of piRNA clusters. However, 46 clusters cannot be successfully found in the new assembly, mostly due to **"maps to more than one scaffold".**
 
-We now only keep the 96 ones that can be successfully mapped. But we are planning to use new data (higher depth) to annotate new cluster.
+We now only keep the 96 ones that can be successfully mapped. But we are planning to use new data (higher depth) to annotate new clusters.
 
 For more information, please read file `common/dm6/Brennecke.piRNAcluster.bed6.converted.failed`
 
@@ -219,7 +219,7 @@ grep -v mdg4
 
 
 ### other genomes
-In order for **piPipes** to perform its full function on other genomes, following steps should be completed:
+In order for **piPipes** to perform its full function on other genomes, the following steps should be completed:
 
 1.Annotate piRNA cluster, provide it in BED format. Provide the sequence and name it `${GENOME}.piRNAcluster.fa`.
 
@@ -289,15 +289,15 @@ dm3
 |       |-- reformat_repBase_for_eXpress.sh # eXpress only takes the first token of Fasta name...
 ```
 
-#### _common_ folder
+### _common_ folder
 **piPipes** downloads annotations from **[iGenome](http://support.illumina.com/sequencing/sequencing_software/igenome.ilmn) (UCSC version)**, which usually includes **genomic sequence (fasta)**, **rRNA (fasta)**, **transcriptome (gtf)** to be used by piPipes.
 **piPipes** includes the **repBase(fasta)** in the github for _dm3_ and _mm9_. For other genomes, please retrieve the `repBase.fa` and name it `${GENOME}.repBase.fa` in the `common/${GENOME}` directory.
-For example, run
+For example, run:
 ```bash
 # enter the directory unarchived from RepBase19.02.fasta.tar.gz
 $ cat humrep.ref humsub.ref > ../hg19/hg19.repBase.fa
 ```
-#### **genomic features**
+### **genomic features**
 **piPipes** includes a bunch of **genomic features (bed)** in the **genomic_features** file under the directory of each genome.
 Please also include them in the `common/${GENOME}` directory and add them in the `TARGET array` in `common/${GENOME}/genomic_features`.
 Follow the following example to set up:

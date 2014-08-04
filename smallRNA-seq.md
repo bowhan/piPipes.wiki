@@ -160,7 +160,7 @@ especially fly 2S that is 30 nt and easily gets cloned.
 
 Note: it has been reported that small RNAs can be produced from tRNA and snoRNA.
 Thus tRNAs and snoRNAs are not included here.
-However, If the user would like to remove them (or whatever sequence), provide their sequences in a Fasta file and feed it to piPipes by `-P`.
+However, if the user would like to remove them (or whatever sequence), provide their sequences in a Fasta file and feed it to piPipes by `-P`.
 
 ```bash
 # since we already compiled reads with the same sequence, shown here are species information
@@ -217,7 +217,7 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.hairpin.v0m1.sum
 ```
 `pre_genome_mapping/` contains output of pre-genome mapping. It is empty since we didn't use `-P` option.
 
-`genome_mapping/` contains output of genomic mapping
+`genome_mapping/` contains output of genomic mapping:
 ```bash
 # although piPipes directly maps reads to miRNA hairpin before genomic mapping,
 # it is still useful to know where miRNA come from in the genome.
@@ -254,7 +254,7 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0.all.bed2.+hairpin.le
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0.unique.bed2.+hairpin.lendis
 ```
 
-`bigWig_normalized_by_unique/` store files useful for [UCSC genome browser](http://genome.ucsc.edu/)
+`bigWig_normalized_by_unique/` store files useful for [UCSC genome browser](http://genome.ucsc.edu/).
 ```bash
 # bigWig format can be used by UCSC genome browser via URL (without uploading)
 # Watson and Crick strands were separated.  The single has been normalized by the method
@@ -293,7 +293,7 @@ color=0,0,255 visibility=full \
 bigDataUrl=http://X/Zamore.SRA.ago3_het.ox...all.piRNA.sorted.uniq.Crick.bigWig
 ```
 
-`intersect_genomic_features/` contains information on siRNAs/piRNAs that has been assigned to each genomic feature
+`intersect_genomic_features/` contains information on siRNAs/piRNAs that has been assigned to each genomic feature.
 ```bash
 # the genomic feature is defined in /piPipes/common/dm3/genomic_features.
 # please see the installation document for more details
@@ -353,7 +353,7 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.piRNAcluster.a2.
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.piRNAcluster.a2.summary
 ```
 
-`Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats` has basic information on the library
+`Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats` has basic information on the library.
 ```bash
 $ cat Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats
 total reads as input of the pipeline	1884325
@@ -366,7 +366,7 @@ genome unique mapping reads (-rRNA; -miRNA_hairpin)	226978
 genome multiple mapping reads (-rRNA; -miRNA_hairpin)	893761
 ```
 
-`pdfs/` contains all the pdf output
+`pdfs/` contains all the pdf output:
 ```bash
 # length distributions; those figures can also be found in small_RNA_pipeline.1.0.0.pdf
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0.all.bed2.x_hairpin.lendis.pdf
@@ -431,7 +431,7 @@ piPipes small2 \
 ```
 
 ### Interpretation of the output files
-The output folder should contain following folders
+The output folder should contain the following folders:
 ```bash
 # microRNA comparison
 hairpin_compare/

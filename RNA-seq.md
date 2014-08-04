@@ -83,7 +83,7 @@ piPipes_debug rna \
 ```
 
 ### Interpretation of the output files
-The output directory should contain following directories and file
+The output directory should contain the following directories and files:
 ```bash
 rRNA_mapping/
 input_read_files/
@@ -234,8 +234,8 @@ Zamore.RSQ.amyb_het.testis.14dpp.x_rRNA.mm9.Genes_repBase_Cluster.htseqcount.uni
 ```
 
 `gene_transposon_cluster_direct_mapping/` contains output from [eXpress](http://bio.math.berkeley.edu/eXpress/overview.html)
-Different from the "genome mapping + Cufflinks/HTSeq" strategy, this method direct aligns input reads to transcriptome and estimate transcripts abundance from there.
-Same as Cufflinks, eXpress also use "EM algorithm" for multiple-mappers assignment.
+Different from the "genome mapping + Cufflinks/HTSeq" strategy, this method directly aligns input reads to transcriptome and estimates transcript abundance from there.
+Same as Cufflinks, eXpress also uses "EM algorithm" for multiple-mappers assignment.
 ```bash
 # direct alignment by Bowtie2
 Zamore.RSQ.amyb_het.testis.14dpp.gene+cluster+repBase.log
@@ -330,7 +330,7 @@ piPipes rna2 \
 ```
 
 ### Interpretation of the output files
-The dual-sample mode is very simple
+The dual-sample mode is very simple:
 
 For genes quantification, it uses `Cuffdiff` to call differentially expressed genes/transcripts from genome-mapping approach and `cummeRbund` to generate figures.
 
