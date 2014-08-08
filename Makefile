@@ -1,8 +1,8 @@
-PROG = installation.pdf smallRNA.pdf RNA-seq.pdf Degradome-seq.pdf ChIP-seq.pdf Genome-seq.pdf piPipes.wiki.pdf
+PROG = installation.pdf smallRNA.pdf RNA-seq.pdf Degradome-seq.pdf ChIP-seq.pdf Genome-seq.pdf Benchmark.pdf piPipes.wiki.pdf
 
 all:  $(PROG)
 	
-piPipes.wiki.pdf: installation.pdf smallRNA.pdf RNA-seq.pdf Degradome-seq.pdf ChIP-seq.pdf Genome-seq.pdf
+piPipes.wiki.pdf: installation.pdf smallRNA.pdf RNA-seq.pdf Degradome-seq.pdf ChIP-seq.pdf Genome-seq.pdf Benchmark.pdf
 	PDFconcat -o $@ $^
 	
 installation.pdf: installation.md
@@ -22,6 +22,9 @@ ChIP-seq.pdf: ChIP-seq.md
 
 Genome-seq.pdf: Genome-seq.md
 	pandoc $^ -o $@ -V geometry:margin=.6in --highlight-style=zenburn
-
+	
+Benchmark.pdf: Benchmark.md
+	pandoc $^ -o $@ -V geometry:margin=.6in --highlight-style=zenburn
+	
 clean:
 	rm -rf $(PROG)

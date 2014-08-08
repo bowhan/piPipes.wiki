@@ -16,3 +16,5 @@ Please see the [main page](http://bowhan.github.io/piPipes/) for a brief introdu
 [ChIP-seq pipeline](wiki/ChIP-seq)
 
 [Genome-seq pipeline](wiki/Genome-seq)
+
+[Benchmarks](wiki/Benchmark)
