@@ -172,7 +172,7 @@ Pillai.CAGE.miwi_het.testis.adult.fastq.gz.x_rRNA.mm9.sorted.noS.all.x_rpmk_MASK
 
 `bigWig/` contains bigWig files that can be used in [UCSC genome browser](http://genome.ucsc.edu/).
 
-`summaries/` contains summary files with statistics on different genomic feature
+`summaries/` contains summary files with statistics on different genomic feature. Note that tRNA, snoRNA et al. has been removed before doing the interacting analysis. Thus the counts in the summary table are smaller than the one in the basic.stats file.
 ```bash
 feature	total_lib_all_mapper_reads	total_feature_all_mapper_reads	feature_all_mapper_percentage	\
 feature_sense_all_mapper_reads	feature_antisense_all_mapper_reads	feature_all_mapper_sense_fraction	\
