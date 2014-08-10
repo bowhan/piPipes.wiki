@@ -3,6 +3,8 @@ In this document we presents the running time and space usage by individual pipe
 
 ## Details
 All the runnings were performed on [Massachusetts Green High Performance Computing Cluster](http://wiki.umassrc.org/wiki/index.php/Main_Page) using `piPipes` commit `ab50e8a2fae33edefcb7749e95cbf54a600c1c50`.
+
+
 ### Small RNA-seq
 We randomly sampled `N` millions of reads from an unpublished HiSeq SE50 small RNA-seq library with 27,990,838 reads
 and ran `piPipes` small RNA pipeline with 8 CPUs.

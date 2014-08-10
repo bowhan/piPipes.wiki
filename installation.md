@@ -41,6 +41,24 @@ $ which Rscript
 # ! Note the newer version of R has a different behavior for read.table ().
 # Please use version earlier than R 3.1.0.
 # http://stackoverflow.com/questions/22962917/barplot-failure-in-r-3-1-0-read-csv-converting-what-should-be-numerics-to-facto/23225932#23225932
+# Try to keep only one version of R in your system or $PATH
+# Many of the "bugs" reported by our usrers were caused by multiple verions of R!
+
+# FYI: in the installation pipeline, piPipes will try to install the following packages
+# It would be nice if they are manually installed and confirmed
+## from CRAN
+RColorBrewer
+ggplot2
+ggthemes
+gplots
+multicore
+scales
+reshape
+gridExtra
+gdata
+RCircos
+## from Bioconductor
+cummeRbund
 
 
 # 2. HTSeq-count
