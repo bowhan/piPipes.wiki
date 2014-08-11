@@ -28,9 +28,10 @@ We randomly sampled `N` millions of reads from an unpublished HiSeq PE100 RNA-se
 ran `piPipes` RNA-seq pipeline with 8 CPUs.
 ```bash
 for i in `seq 1 15`; do
-    seqtk sample -s$((RANDOM%100)) $RNA_FQ1 ${i}000000 | \
+    SEED=$((RANDOM%100)) && \
+    seqtk sample -s $SEED $RNA_FQ1 ${i}000000 | \
         gzip > ${i}M.r1.fq.gz && \
-    seqtk sample -s$((RANDOM%100)) $RNA_FQ2 ${i}000000 | \
+    seqtk sample -s $SEED $RNA_FQ2 ${i}000000 | \
         gzip > ${i}M.r2.fq.gz && \
     date +"%m-%d-%k-%M" > ${i}.time && \
     piPipes rna \
@@ -50,9 +51,10 @@ Then we ran `piPipes` Degradome-seq pipeline with 8 CPUs, and with small RNA lib
 (small RNA-seq data wasn't sampled).
 ```bash
 for i in `seq 1 7`; do
-    seqtk sample -s$((RANDOM%100)) $DEG_FQ1 ${i}000000 | \
+    SEED=$((RANDOM%100)) && \
+    seqtk sample -s$SEED $DEG_FQ1 ${i}000000 | \
         gzip > ${i}M.r1.fq.gz && \
-    seqtk sample -s$((RANDOM%100)) $DEG_FQ2 ${i}000000 | \
+    seqtk sample -s$SEED $DEG_FQ2 ${i}000000 | \
         gzip > ${i}M.r2.fq.gz && \
     date +"%m-%d-%k-%M" > ${i}.time && \
     piPipes deg \
@@ -72,14 +74,15 @@ We randomly sampled `N` millions of reads from an unpublished HiSeq PE100 ChIP-s
 Then we ran `piPipes` ChIP-seq pipeline with 8 CPUs.
 ```bash
 for i in `seq 2 2 10`; do
-  seqtk sample -s$((RANDOM%100)) $CHIP_INPUT_1 ${i}000000 | \
-    gzip > ${i}M.input.r1.fq.gz && \
-  seqtk sample -s$((RANDOM%100)) $CHIP_INPUT_2 ${i}000000 | \
-    gzip > ${i}M.input.r2.fq.gz && \
-  seqtk sample -s$((RANDOM%100)) $CHIP_IP_1 ${i}000000 | \
-    gzip > ${i}M.IP.r1.fq.gz && \
-  seqtk sample -s$((RANDOM%100)) $CHIP_IP_2 ${i}000000 | \
-    gzip > ${i}M.IP.r2.fq.gz && \
+    SEED=$((RANDOM%100)) && \
+    seqtk sample -s$SEED $CHIP_INPUT_1 ${i}000000 | \
+        gzip > ${i}M.input.r1.fq.gz && \
+    seqtk sample -s$SEED $CHIP_INPUT_2 ${i}000000 | \
+        gzip > ${i}M.input.r2.fq.gz && \
+    seqtk sample -s$SEED $CHIP_IP_1 ${i}000000 | \
+        gzip > ${i}M.IP.r1.fq.gz && \
+    seqtk sample -s$SEED $CHIP_IP_2 ${i}000000 | \
+        gzip > ${i}M.IP.r2.fq.gz && \
   date +"%m-%d-%k-%M" > ${i}.time && \
   piPipes chip \
     -l ${i}M.IP.r1.fq.gz \
@@ -99,9 +102,10 @@ We randomly sampled `N` millions of reads from a published (SRR333512) HiSeq PE1
 ran `piPipes` Genome-seq pipeline with 8 CPUs and without running `mrfast` and `VariationHunter`.
 ```bash
 for i in `seq 2 2 10`; do
-    seqtk sample -s$((RANDOM%100)) $GENOME_FQ1 ${i}000000 | \
+    SEED=$((RANDOM%100)) && \
+    seqtk sample -s$SEED $GENOME_FQ1 ${i}000000 | \
         gzip > ${i}M.r1.fq.gz && \
-    seqtk sample -s$((RANDOM%100)) $GENOME_FQ2 ${i}000000 | \
+    seqtk sample -s$SEED $GENOME_FQ2 ${i}000000 | \
         gzip > ${i}M.r2.fq.gz && \
     date +"%m-%d-%k-%M" > ${i}.time && \
     piPipes dna \
@@ -113,6 +117,5 @@ for i in `seq 2 2 10`; do
     du -skh  ${i}M.out > ${i}.size && \
     rm -rf ${i}M.out ${i}M.r1.fq.gz ${i}M.r2.fq.gz
 done
-
 ```
 <img align="left" src="https://dl.dropboxusercontent.com/u/5238651/piPipes%20Benchmark.jpg" width="100%" height="100%" />
