@@ -1,6 +1,7 @@
 # piPipes installation and genome preparation
 This document explains how to obtain **piPipes** from Github and how to install genome files.
 
+
 ## To obtain piPipes
 ### From Github
 To clone the directory from Github. You will need to have `git` installed on your system.
