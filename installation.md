@@ -36,14 +36,14 @@ you run **piPipes**. To avoid mixing them with your own versions, we do not reco
 ```bash
 # 1. R
 # Please follow instructions on http://www.r-project.org/ to install R
-# if successfully installed:
+#! if successfully installed:
 $ which Rscript
 ~/bin/Rscript
 # ! Note the newer version of R has a different behavior for read.table ().
 # Please use version earlier than R 3.1.0.
 # http://stackoverflow.com/questions/22962917/barplot-failure-in-r-3-1-0-read-csv-converting-what-should-be-numerics-to-facto/23225932#23225932
 # Try to keep only one version of R in your system or $PATH
-# Many of the "bugs" reported by our usrers were caused by multiple verions of R!
+# Many of the "bugs" reported by our users were caused by multiple versions of R!
 
 # FYI: in the installation pipeline, piPipes will try to install the following packages
 # It would be nice if they are manually installed and confirmed
@@ -65,7 +65,7 @@ cummeRbund
 # 2. HTSeq-count
 # Please follow instructions on http://www-huber.embl.de/users/anders/HTSeq/doc/install.html
 # to install HTSseq-count
-# if successfully installed:
+#! if successfully installed:
 $ which htseq-count
 ~/bin/htseq-count
 
@@ -73,14 +73,14 @@ $ which htseq-count
 # 3. MACS2
 # Please follow instructions on https://github.com/taoliu/MACS/blob/master/INSTALL.rst
 # to install MACS2
-# if successfully installed:
+#! if successfully installed:
 $ which macs2
 ~/bin/macs2
 
 
 # 4. Perl Module Statistics::Descriptive; install it through
 cpan Statistics::Descriptive
-# if successfully installed:
+#! if successfully installed:
 $ perl -MStatistics::Descriptive -e "print \"Installed.\\n\";"
 Installed.
 ```
@@ -101,8 +101,8 @@ git reset --hard origin/master
 
 ## To install genome
 piPipes provides a uniform interface for different organisms/genomes. Due to the limit on file size of github, genome sequence
-and annotation files have to be downloaded.
-The user will need to perform an **installation** to download the files and prepare them for other pipelines.
+and annotation files have to be downloaded separately.
+The user will need to perform an **installation** to download the files and prepare them for other pipelines to use.
 
 To install a specific genome in one step:
 ```bash
@@ -112,7 +112,7 @@ piPipes install -g mm9    # mouse genome mm9
 piPipes install -g hg19   # human genome hg19
 ```
 
-Many computing clusters only have internet access on the 'head node', which should only be used to submit jobs but not run jobs.
+Many computing clusters only have internet access on the 'head node', which should only be used to submit jobs but not to run jobs.
 To separate downloading and preparation steps:
 ```bash
 # under the "head" node: with internet access but no computing power
@@ -128,9 +128,7 @@ Notes:
 
 * piPipes uses `wget --continue` so downloading will resume if the installation is disrupted.
 
-
-* piPipes also only runs steps that haven't succeeded
-
+* piPipes also only runs steps that haven't succeeded.
 
 * During the installation, the user will be prompted to define the length of siRNAs and piRNAs.
 Our lab uses 20-22 nt for fly/mouse siRNA, 23–29 nt for fly piRNA and 23–35 for mouse piRNA.
@@ -138,13 +136,13 @@ This information is stored in `common/dm3/variables` files and users can change 
 
 ### Genome Assembly Supported
 Currently, _Drosophila melanogaster_ and _Mus Musculus_ piRNAs are the most well studied.
-**piPipes** then is optimized for those two species (assembly version _dm3_ and _mm9_ from UCSC).
+**piPipes** is optimized for those two species (assembly version _dm3_ and _mm9_ from UCSC).
 For other organisms, due to either the relatively immature piRNA cluster annotation or the authors' poor knowledge, some functions may not be performed.
 But we really would like to cooperate with experts to make **piPipes** more generic in terms of the organism it supports. Please contact us if you would like to help.
 
 ### File organization
 All the files for a specific genome are stored under the `/path/to/piPipes/common/`. For example, fly files are stored under `/path/to/piPipes/common/dm3`.
-There are already some annotation files, whose sizes are small enough, coming with piPipes. Most of them are in gziped BED format.
+Most of them are in gziped BED format
 
 ### dm3
 **piPipes** downloads the annotation from [iGenome](http://support.illumina.com/sequencing/sequencing_software/igenome.ilmn), which misses the **chrU** and **X-TAS**.

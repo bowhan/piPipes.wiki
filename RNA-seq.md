@@ -394,8 +394,8 @@ amyb.isoforms.csBoxplot.pdf
 # the following files are generated from eXpress output; for gene + piRNA cluster + transposon
 # summary file
 amybHet14_vs_amybMut14.gene_transposon_cluster.abundance.csv
-# this scatter-plot has each dot representing a gene isoforms, a non-coding RNA, piRNA cluster and transposon
-# usually we notice that gene and non-coding RNA align pretty well on the diagonal
+# this scatter-plot has each dot representing a gene isoforms, a non-coding RNA, piRNA cluster and 
+# transposon usually we notice that gene and non-coding RNA align pretty well on the diagonal
 # but transposon reads shifted pretty badly to one side
 amybHet14_vs_amybMut14.gene_transposon_cluster.abundance1.pdf
 # this is a simplified version using contour lines to represent gene and non-coding RNA transcripts

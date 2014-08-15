@@ -22,3 +22,5 @@ Please see the [main page](http://bowhan.github.io/piPipes/) for a brief introdu
 [Genome-seq pipeline](wiki/Genome-seq)
 
 [Benchmarks](wiki/Benchmark)
+
+[nomenclature and data formats](wiki/nomenclature)

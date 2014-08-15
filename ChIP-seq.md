@@ -6,10 +6,10 @@ This pipeline provides analysis on the abundance of a specific chromatin signal 
 The ChIP-seq pipeline contains two modes: single-sample mode and dual-sample mode. Please see the examples below.
 
 ## Example 1. Run single sample ChIP-seq library
-### Install the mouse mm9 genome, if you haven't done so
+### Install the fly dm3 genome, if you haven't done so
 ```bash
 # require internet access
-piPipes install -g mm9
+piPipes install -g dm3
 ```
 
 ### Download ChIP-seq sample data from NCBI SRA
