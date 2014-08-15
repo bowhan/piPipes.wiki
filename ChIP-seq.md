@@ -37,7 +37,6 @@ piPipes chip -h
 # -R: right read of ChIP-seq input
 # -g: genome to use
 # -o: output directory
-# -B: broad peak; used for H3K9me3; for transcriptional factor, don't use this option
 piPipes chip \
   -l Hannon.ChIP.H3K9me3.nos_piwi_1.fastq.gz \
   -r Hannon.ChIP.H3K9me3.nos_piwi_2.fastq.gz \
@@ -52,11 +51,20 @@ piPipes chip \
 
 ### Run the pipeline with optional parameter
 ```bash
+# -B: broad peak; used for H3K9me3; for transcriptional factor, don't use this option
 # -x: extend this many nucleotide on both sides of genomic features for TSS/TES analysis
 #     Note that for meta-analysis of gene body, the extended length is proportional to the size
 #     of the gene body (1:1:1) so this parameter does not influence meta-gene
 # -M: Path to BED files for meta-plot analysis on user-defined regions.
-#     The files shold be delimited by comma.
+#     The files should be delimited by comma.
+
+# the following three options toggle the usage of multi-mappers (unambiguous mappers) 
+#	-u: Only use unique mappers. default: on
+#	-m: Use both unique and multi-mappers. For multi-mappers, Bowtie2 randomly report one locus from 
+#     the best alignment pool. default: off
+#	-e: Use both unique and multi-mappers. For multi-mappers, use Expectation–Maximization algorithm 
+#     implemented by CSEM to allocate them. Only alignments passing certain possibily are kept.
+
 piPipes chip \
   -l Hannon.ChIP.H3K9me3.nos_piwi_1.fastq.gz \
   -r Hannon.ChIP.H3K9me3.nos_piwi_2.fastq.gz \
@@ -65,6 +73,7 @@ piPipes chip \
   -g dm3 \
   -B \
   -x 100 \
+  -m \
   -M region_of_interest1.bed,region_of_interest2.bed \
   -o Hannon.ChIP.H3k9me3.nos_piwi.piPipes_out \
   1> Hannon.ChIP.H3k9me3.nos_piwi.piPipes.stdout \
@@ -90,11 +99,19 @@ pdfs/
 
 `genome_mapping/` contains `bam` files for genomic alignments. Note that input and IP are aligned separately.
 
-**Note that if using the default value of `-Q` option, piPipes randomly picks one of best loci from all the loci a read can be mapped to, so that a read won't be counted multiple
-times (otherwise you will have false signal enriched for repetitive region).
-Increasing the value of `-Q` to 10 will remove reads that can be aligned to more than one locus, thus only keeping unique mappers.
-Since we are interested in transposon regions, which are repetitive by nature, we recommend to use the default mode
-**
+** Based on the option of `-u` `-m` `-e`, the bam file could contain different conteins**
+
+- if `-u` is used (by default), reads are mapped to the genome by `bowtie2`, the bam file contains only the unique mapper
+- if `-m` is used, for each of the multi-mapper reads, `bowtie2` will randomly report one alignment from the best alignments.
+- if `-e` is used, reads are aligned to the genome using `bowtie` with `-a -m 100 --best --strata` (to report best alignments for multi-mappers with <= 100 loci). 
+Then the bam file will be used by `csem`, which uses Expectation–maximization algorithm to allocate multi-mappers. `piPipes` then filter the alignments
+and only keep the ones with crem posterior higher than 0.5. The reason to use `bowtie` instead of `bowtie2` is that `crem` currently is incompatible with `bowtie2` output.
+
+Note that `bowtie` is fundamentally a string matching algorithm, it can allow up to 3 mismatches and no indels. 
+`bowtie2` uses score matrix based alignment algorithm and are tolerable with more mismatches and indels. 
+Thus for long reads (>70), we recommend using `-u`. For targets enriched in repetitive region, including H3K9me2/3 or Rhino,
+we recommend to use `-m` so that we don't lose important information.
+
 ```bash
 # alignments for the input
 Hannon.ChIP.H3K9me3.dm3.Input.b2.log

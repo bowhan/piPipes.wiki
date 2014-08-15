@@ -18,7 +18,6 @@ piPipes install -g dm3
 
 # if you would like to try the new BDGP6 assembly, then
 piPipes install -g dm6
-
 ```
 
 ### Download small RNA sample data from NCBI SRA and remove adaptors
@@ -370,20 +369,38 @@ genome multiple mapping reads (-rRNA; -miRNA_hairpin)	893761
 
 `pdfs/` contains all the pdf output:
 ```bash
-# length distributions; those figures can also be found in small_RNA_pipeline.1.0.0.pdf
-Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0.all.bed2.x_hairpin.lendis.pdf
-Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0.unique.bed2.x_hairpin.lendis.pdf
-Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0.all.bed2.+hairpin.lendis.pdf
-Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0.unique.bed2.+hairpin.lendis.pdf
+# Summary for genomic mapping.
+# this figure starts with a pie chart. Unique and multi-mappers are included here.
+# reads are normalized by the number of times they map first
+# then normalized by the number of genomic feature 
+# for example, if a sequence is read 300 times and can be mapped to 3 loci:
+# 1 in piRNA cluster, which is also annotated as repeat by repeatMasker
+# the other 2 outside piRNA cluster but still in repeats
+# piRNA cluster will get 100/3/2 reads
+# repeats get 100/3/2 + 100/3*2 reads
 
-# length distribution, nucleotide frequency and cis Ping-Pong for each genomic feature
-# those figures can also be found in small_RNA_pipeline.1.0.0.pdf
-Zamore.SRA.ago3_het.ox.ovary.trimmed.features.pdf
+# Following the pie chart are length distribution for unique/multi mappers, +/- miRNA hairpin-mapper
 
-# Summary for genomic mapping. Please see the Wiki or our paper for explanation.
+# Followed by a bunch of figures with two figures representing information on a genomic feature
+# different from the genomic feature in the pie chart, reads here are counted separately and some
+# reads will get counted more than once. Although it might give false positive result but can
+# guarantee that no information is lost.
+
+# Two figures for each genomic feature include: unique_species and all_reads
+# <unique_species>
+## length distribution: unique mappers only, reads information is used
+## nucleotide percentage: unique mappers in species, meaning that each sequence contribute equally
+## ping-pong: unique mappers only, reads information is used
+
+# <all_reads>
+## length distribution: unique+multi mappers; multi-mappers normalized by number of loci
+## nucleotide percentage: unique mappers in reads; could be overwhelmed by a few abundance sequences
+## ping-pong: unique+multi mappers; multi-mappers normalized by number of loci
 Zamore.SRA.ago3_het.ox.ovary.trimmed.piPipes.small_RNA_pipeline.1.0.0.pdf
 
-# mapping signal across different sequences by direct mapping
+
+# mapping signal across different sequences by direct mapping;
+# unique+multi mappers with multi-mappers normalized by number of loci
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.transposon.pdf
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.repBase.pdf
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.piRNAcluster.pdf
