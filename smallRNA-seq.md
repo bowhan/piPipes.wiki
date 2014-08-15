@@ -354,7 +354,10 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.piRNAcluster.a2.
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.piRNAcluster.a2.summary
 ```
 
-`Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats` has basic information on the library.
+`Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats` and has basic information on the library.
+`Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats.exclusive_genomic_feature.count` contains
+the reads number been partitioned to each genomic features. See the explanation for the pie chart
+below for more information.
 ```bash
 $ cat Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats
 total reads as input of the pipeline	1884325

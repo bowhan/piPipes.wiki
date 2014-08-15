@@ -59,11 +59,11 @@ piPipes chip \
 #     The files should be delimited by comma.
 
 # the following three options toggle the usage of multi-mappers (unambiguous mappers) 
-#	-u: Only use unique mappers. default: on
-#	-m: Use both unique and multi-mappers. For multi-mappers, Bowtie2 randomly report one locus from 
-#     the best alignment pool. default: off
-#	-e: Use both unique and multi-mappers. For multi-mappers, use Expectation–Maximization algorithm 
-#     implemented by CSEM to allocate them. Only alignments passing certain possibily are kept.
+# -u: Only use unique mappers. default: on
+# -m: Use both unique and multi-mappers. For multi-mappers, let Bowtie2 randomly report one locus 
+#     from the best alignment pool. default: off
+# -e: Use both unique and multi-mappers. For multi-mappers, use Expectation–Maximization algorithm 
+#     implemented by CSEM to allocate them. Only alignments passing 0.5 CSEM posterior are kept.
 
 piPipes chip \
   -l Hannon.ChIP.H3K9me3.nos_piwi_1.fastq.gz \
