@@ -4,35 +4,34 @@ This document explains how to obtain **piPipes** from Github and how to install 
 
 ## To obtain piPipes
 ### From Github
-To clone the directory from Github. You will need to have `git` installed on your system.
-If not, you will need to download git [here](http://git-scm.com/).
+To clone the directory from Github, you will need to have `git` installed on your system.
+If not, please download git [here](http://git-scm.com/).
 ```bash
-# enter your directory to store softwares
-# the genome sequence and annotations will be stored under the piPipes directory
+# The genome sequence and annotations will be stored under the piPipes directory
 # so allow extra ~8.5 G for dm3 (fly), ~90 G for mm9 (mouse), ~131 G for hg19 (human)
 git clone git@github.com:bowhan/piPipes.git
 ```
 
 ### From release page
-Alternatively, you can obtain **piPipes** from its [release page](https://github.com/bowhan/piPipes/releases). Note that you will
-not be able to easily make upgrades without `git`.
+Alternatively, you can obtain **piPipes** from its [release page](https://github.com/bowhan/piPipes/releases). 
+Note that you will not be able to make upgrades without `git`.
 
 ### Set up
-To make symbol links to **piPipes** main script, so that you can find **piPipes** without explicitly typing the absolute path:
+Make symbol links to **piPipes** script, so that you can find **piPipes** without explicitly typing the absolute path:
 ``` bash
-# enter the piPipes directory
+# Enter the piPipes directory
 ln -s piPipes $HOME/bin/piPipes
 ln -s piPipes_debug $HOME/bin/piPipes_debug
-# if successfully done, when you type:
+# If successfully done:
 $ which piPipes
 ~/bin/piPipes
 ```
 
 ### Other softwares
-**piPipes** has most of the third-party tools pre-compiled and included in the `bin` directory. They will be automatically found when
-you run **piPipes**. To avoid mixing them with your own versions, we do not recommend to add `/piPipes/bin` to the `$PATH`.
-
-**However, there are some tools that we find them hard to ship so the user will need to install if haven't done so.**
+**piPipes** has most of the third-party tools pre-compiled and included in the `bin` directory. 
+They will be automatically found when you run **piPipes**. 
+To avoid mixing them with your own versions, we do not recommend to add `/piPipes/bin` to the `$PATH`.
+**However, there are some tools that we find them hard to ship so the user will need to install them if haven't done so.**
 ```bash
 # 1. R
 # Please follow instructions on http://www.r-project.org/ to install R
@@ -45,8 +44,8 @@ $ which Rscript
 # Try to keep only one version of R in your system or $PATH
 # Many of the "bugs" reported by our users were caused by multiple versions of R!
 
-# FYI: in the installation pipeline, piPipes will try to install the following packages
-# It would be nice if they are manually installed and confirmed
+# FYI: in the installation pipeline, piPipes will try to install the following packages.
+# It would be nice if they are manually installed and confirmed.
 ## from CRAN
 RColorBrewer
 ggplot2
@@ -87,21 +86,19 @@ Installed.
 
 ### To update piPipes
 ```bash
-# if you have git
-# enter the piPipe directory
+# If you have git, enter the piPipe directory and then type:
 git pull
 ```
 
 ### Reinstall (start from scratch)
 ```bash
-# if you have git
-# enter the piPipe directory
+# If you have git, enter the piPipe directory and then type:
 git reset --hard origin/master
 ```
 
 ## To install genome
-piPipes provides a uniform interface for different organisms/genomes. Due to the limit on file size of github, genome sequence
-and annotation files have to be downloaded separately.
+piPipes provides a uniform interface for different organisms/genomes. 
+Due to Github's limit on the size of a single file, genome sequences and annotations are downloaded separately.
 The user will need to perform an **installation** to download the files and prepare them for other pipelines to use.
 
 To install a specific genome in one step:
@@ -126,23 +123,22 @@ piPipes install -g dm3 -c 8
 Notes:
 
 
-* piPipes uses `wget --continue` so downloading will resume if the installation is disrupted.
+* piPipes uses `wget --continue` so downloading will resume if the installation is disrupted. piPipes also only runs steps that haven't succeeded.
 
-* piPipes also only runs steps that haven't succeeded.
-
-* During the installation, the user will be prompted to define the length of siRNAs and piRNAs.
+* During the installation, the user will be prompted to define the length of siRNAs and piRNAs for the genome to be installed.
 Our lab uses 20-22 nt for fly/mouse siRNA, 23–29 nt for fly piRNA and 23–35 for mouse piRNA.
 This information is stored in `common/dm3/variables` files and users can change the values manually later.
 
 ### Genome Assembly Supported
 Currently, _Drosophila melanogaster_ and _Mus Musculus_ piRNAs are the most well studied.
 **piPipes** is optimized for those two species (assembly version _dm3_ and _mm9_ from UCSC).
-For other organisms, due to either the relatively immature piRNA cluster annotation or the authors' poor knowledge, some functions may not be performed.
-But we really would like to cooperate with experts to make **piPipes** more generic in terms of the organism it supports. Please contact us if you would like to help.
+For other organisms, due to either the relatively immature piRNA cluster annotation, some functions in the pipelines may not be performed.
+Please contact us if you would like to contribute to the annotations of organisms that are poorly supported by **piPipes**.
 
 ### File organization
-All the files for a specific genome are stored under the `/path/to/piPipes/common/`. For example, fly files are stored under `/path/to/piPipes/common/dm3`.
-Most of them are in gziped BED format
+All the files for a specific genome are stored under the `/path/to/piPipes/common/`. 
+For example, fly files are stored under `/path/to/piPipes/common/dm3`.
+Most of them are in gziped BED format.
 
 ### dm3
 **piPipes** downloads the annotation from [iGenome](http://support.illumina.com/sequencing/sequencing_software/igenome.ilmn), which misses the **chrU** and **X-TAS**.
@@ -152,34 +148,35 @@ For piRNA cluster annotation, **piPipes** uses the one from [Brennecke, et al., 
 
 For transposons, **piPipes** uses two different annotations. _transposon_ sequences are from [flyBase](http://flybase.org/) and _repBase_ sequences are from [repBase](http://www.girinst.org/repbase/).
 The _transposon_ annotation has been used in the Zamore Lab since [Li, et al., Cell, 2009](http://www.sciencedirect.com/science/article/pii/S0092867409004528).
-But the repBase annotation separated Long Terminal Repeat (LTR) of a retrotransposon from the middle part. So the LTR derived sequences do not become multi-mappers simply due to the presence of two LTR in a transposon sequence.
+The repBase annotation separated Long Terminal Repeat (LTR) of a retrotransposon from the middle part. So the LTR derived sequences do not become multi-mappers simply due to the presence of two LTRs in a transposon sequence.
 
 ### BDGP6 (Berkeley Drosophila Genome Project Release 6)
 **piPipes** has incorporated the new assembly of [fruitfly genome release 6](http://flybase.org/static_pages/feature/previous/articles/2014_07/FB2014_04.html).
 
 ```bash
-# to install the new release
+# To install the new release, type:
 piPipes install -g dm6
 ```
 
-Since it was just released (July 2014), iGenome or UCSC has not incorporated it. We used most of the annotation files from flyBase. Several notes:
+Since it was just released (July 2014), iGenome or UCSC has not incorporated it. 
+We used most of the annotation files from flyBase. Several notes:
 
 1.piRNA cluster
 
 Using the [converter tool](https://github.com/FlyBase/bulkfile-scripts/blob/master/dmel_r5_to_r6/dmel_r5_to_r6_converter.pl) provided by flyBase, we tried to make
-the new annotation of piRNA clusters. However, 46 clusters cannot be successfully found in the new assembly, mostly due to **"maps to more than one scaffold".**
+the new coordinates of piRNA clusters. However, 46 clusters cannot be successfully found in the new assembly, mostly due to **"maps to more than one scaffold".**
 
-We now only keep the 96 ones that can be successfully mapped. But we are planning to use new data (higher depth) to annotate new clusters.
+We now only keep the 96 ones that can be successfully mapped. But we are planning to use new data with higher depth and possibly new algorithsm to annotate new clusters.
 
 For more information, please read file `common/dm6/Brennecke.piRNAcluster.bed6.converted.failed`
 
 2.Repeat Masker
 
-We ran [repeatMasker](http://www.repeatmasker.org/) again using the following parameter to identify transposon site.
+We ran [repeatMasker](http://www.repeatmasker.org/) using the following parameter to identify transposon sites in BDGP6.
 
 Note that by providing `-species drosophila`, we were using the transposon sequences from repBase instead of the sequences from flyBase.
 ```bash
-# using flyBase transposon sequences
+# Using flyBase transposon sequences
 RepeatMasker \
 	-pa 24 \
 	-s \
@@ -188,7 +185,7 @@ RepeatMasker \
 	-gff dmel-all-chromosome-r6.01.fasta \
 	1> flyBase.stdout \
 	2> flyBase.stderr
-# using repBase
+# Using repBase
 RepeatMasker \
 	-pa 24 \
 	-s \
@@ -238,7 +235,7 @@ grep -v mdg4
 ### other genomes
 In order for **piPipes** to perform its full function on other genomes, the following steps should be completed:
 
-1.Annotate piRNA cluster, provide it in BED format. Provide the sequence and name it `${GENOME}.piRNAcluster.fa`.
+1.Annotate piRNA cluster and provide it in BED format. Pleases also provide the sequences in a file named `${GENOME}.piRNAcluster.fa`.
 
 Run `proTRAC` or `piClust` to produce piRNA cluster annotation.
 ```
@@ -249,9 +246,9 @@ Comput Biol Chem (2014).
 ```
 2.Get gene structure annotations from UCSC table browser or through the mySQL interface.
 We have already included those files for many organisms in the `common` folder.
-If the folder already exist, no need to do this step.
+If the folder already exist, there is no need to do this step.
 ```bash
-# currently those genomes have been done for this step
+# Currently the following genomes have been done for this step
 bosTau7
 rn5
 danRer7
@@ -261,15 +258,15 @@ mm9
 dm3
 ```
 
-3.Edit the `genomic_features` file under the genome folder ( like *dm3* or *mm9* ). See below.
+3.Edit the `genomic_features` file under the genome folder. See the next section.
 
-4.The genome sequence should be provided and named as `$GENOME.fa`.
+4.The genome sequences should be provided in a file named as `$GENOME.fa`.
 **piPipes** builds **bowtie** index of the **genome sequence** for _small RNA pipeline_, **STAR** index for _RNA-seq and degradome pipeline_ and **Bowtie2** index for _Genome-seq pipeline_.
 
-5.The rRNA sequence should be provided and named as `rRNA.fa`.
+5.The rRNA sequence should be provided in a file named as `rRNA.fa`.
 **piPipes** builds **bowtie** index of the **rRNA** for _small RNA_, **bowtie2** index for _normal RNA_.
 
-6.The transposon consensus sequence should be provided and named as `${GENOME}.repBase.fa`.
+6.The transposon consensus sequences should be provided and named as `${GENOME}.repBase.fa`.
 **piPipes** builds **bowtie** index of the **repBase/transposon/piRNA cluster** for _small RNA_.
 
 ### Basic piPipes directory structure
@@ -311,7 +308,7 @@ dm3
 **piPipes** includes the **repBase(fasta)** in the github for _dm3_ and _mm9_. For other genomes, please retrieve the `repBase.fa` and name it `${GENOME}.repBase.fa` in the `common/${GENOME}` directory.
 For example, run:
 ```bash
-# enter the directory unarchived from RepBase19.02.fasta.tar.gz
+# Enter the directory unarchived from RepBase19.02.fasta.tar.gz
 $ cat humrep.ref humsub.ref > ../hg19/hg19.repBase.fa
 ```
 ### **genomic features**
@@ -424,6 +421,28 @@ Follow the following example to set up:
 	"flyBase_3UTR" \
 	"lincRNA" )
 
+# The following variables are for the pie chart, which gives reads information for genomic
+# features that are mostly exclusive to each other. Different from the genomic feature count
+# using TARGETS, reads mappable to genomic features in TARGETS_EXCLUSIVE will be partitioned.
+# For example, if a read overlaps with a region annotated as both piRNA_Cluster and Repeats, 
+# piRNA_Cluster and Repeats will each get half of the reads.
+# Please see small RNA-seq pipeline document for more information.
+	FivePrimeUTR=$flyBase_5UTR
+	ThreePrimeUTR=$flyBase_3UTR
+	CDS=$flyBase_CDS
+	Intron=$flyBase_Intron_xRM
+	Repeats=$repeatMasker
+	tRNA_NonCoding=$COMMON_FOLDER/UCSC.rRNA+tRNA+nonCoding.bed6.gz
+	declare -a TARGETS_EXCLUSIVE=(\
+	"piRNA_Cluster" \
+	"CDS" \
+	"FivePrimeUTR" \
+	"ThreePrimeUTR" \
+	"Intron" \
+	"Repeats" \
+	"tRNA_NonCoding" \
+	)
+	
 # variables for small RNA direct mapping
 	declare -a DIRECT_MAPPING=( "transposon" "repBase" "piRNAcluster" )
 
