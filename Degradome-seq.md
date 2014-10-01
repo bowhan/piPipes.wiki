@@ -275,7 +275,7 @@ Pillai.SRA.wild_type.testis.adult.trimmed.x_rRNA.x_hairpin.mm9v1.all.x_rpmk_MASK
 Pillai.SRA.wild_type.testis.adult.trimmed.x_rRNA.x_hairpin.mm9v1.all.x_rpmk_MASK.bed2.map_to.Pillai.CAGE.miwi_het.testis.adult.fastq.gz.species.5end
 Pillai.SRA.wild_type.testis.adult.trimmed.x_rRNA.x_hairpin.mm9v1.all.x_rpmk_MASK.bed2.map_to.Pillai.CAGE.miwi_het.testis.adult.fastq.gz.reads.5end
 # mapping of small RNA to the 401 nt index
-# from left to right: + mapping 5' end, + mapping 3' end, - mapping 3' end, - mapping 5' end
+# from left to right: distance to the cleavage site, + mapping 5' end (guide strand), - mapping 5' end (cleaved strand)
 Pillai.SRA.wild_type.testis.adult.trimmed.x_rRNA.x_hairpin.mm9v1.all.x_rpmk_MASK.bed2.piRNA_map_to.Pillai.CAGE.miwi_het.testis.adult.fastq.gz.piRNA_Cluster_EXON.species.b2.log
 Pillai.SRA.wild_type.testis.adult.trimmed.x_rRNA.x_hairpin.mm9v1.all.x_rpmk_MASK.bed2.piRNA_map_to.Pillai.CAGE.miwi_het.testis.adult.fastq.gz.piRNA_Cluster_EXON.species
 Pillai.SRA.wild_type.testis.adult.trimmed.x_rRNA.x_hairpin.mm9v1.all.x_rpmk_MASK.bed2.piRNA_map_to.Pillai.CAGE.miwi_het.testis.adult.fastq.gz.prepachytene_piRNA_Cluster_EXON.species.b2.log
