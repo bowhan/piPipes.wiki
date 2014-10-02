@@ -20,8 +20,8 @@ Note that you will not be able to make upgrades without `git`.
 Make symbol links to **piPipes** script, so that you can find **piPipes** without explicitly typing the absolute path:
 ``` bash
 # Enter the piPipes directory
-ln -s piPipes $HOME/bin/piPipes
-ln -s piPipes_debug $HOME/bin/piPipes_debug
+ln -s $PWD/piPipes $HOME/bin/piPipes
+ln -s $PWD/piPipes_debug $HOME/bin/piPipes_debug
 # If successfully done:
 $ which piPipes
 ~/bin/piPipes
