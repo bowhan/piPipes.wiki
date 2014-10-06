@@ -67,7 +67,8 @@ cummeRbund
 #! if successfully installed:
 $ which htseq-count
 ~/bin/htseq-count
-
+# HTSeq-count is used in RNA-seq pipeline; if you are not planning to use RNA-seq pipeline, you
+# might not need it
 
 # 3. MACS2
 # Please follow instructions on https://github.com/taoliu/MACS/blob/master/INSTALL.rst
@@ -75,13 +76,29 @@ $ which htseq-count
 #! if successfully installed:
 $ which macs2
 ~/bin/macs2
-
+# MACS2 is used in ChIP-seq pipeline; if you are not planning to use ChIP-seq pipeline, you
+# might not need it
 
 # 4. Perl Module Statistics::Descriptive; install it through
 cpan Statistics::Descriptive
 #! if successfully installed:
 $ perl -MStatistics::Descriptive -e "print \"Installed.\\n\";"
 Installed.
+# This module is only used in genome-seq pipeline; if you are not planning to use genome-seq 
+# pipeline, you might not need it
+
+# 5. GNU awk
+# GNU awk is heavily used in piPipes. But some versions of awk do not have the GNU extension, 
+# for example, the definition of variable ARGIND; to test is
+$ echo 1 | awk '{print ARGIND}'
+# if it prints nothing, it means that your awk doesn't define ARGIND variable, it will cause 
+# issues when you run piPipes
+# the easiest way to install gawk is to use linuxbrew
+# https://github.com/Homebrew/linuxbrew
+# Please follow their instruction to install linuxbrew and install gawk with the following:
+$ brew install gawk
+# then you have to make a symbol link in the /bin directory of piPipes to make it use it as  "awk"
+$ ln -s $HOME/.linuxbrew/bin/gawk /path/to/piPipes/bin/awk
 ```
 
 ### To update piPipes
