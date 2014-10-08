@@ -21,24 +21,33 @@ piPipes install -g dm6
 ```
 
 ### Download small RNA sample data from NCBI SRA and remove adaptors
-In this example, we used `fastq-dump` to obtain the data from [NCBI SRA](http://www.ncbi.nlm.nih.gov/sra) and `cutadapt` to remove adaptors.
-The user does not need to use these two programs.
-Compressing the Fastq file is also optional. **piPipes** generally can takes gzipped file as input.
+In this example, we used `fastq-dump` to obtain the data from [NCBI SRA](http://www.ncbi.nlm.nih.gov/sra) and `flexbar` to remove adaptors.
+The user does not need to use these two specific programs.
+Compressing the Fastq file is also optional. All pipelines in **piPipes** take gzipped file as input.
+
 ```bash
 # Use fastq-dump from SRATools (http://www.ncbi.nlm.nih.gov/Traces/sra/?view=software)
 # to download data and convert it to fastq; this step requires internet access.
 
-# Use cutadapt (https://code.google.com/p/cutadapt/) to remove adaptor.
-# Those two programs do not come with piPipes so please install them if you don't have them
+# Use flexbar (https://github.com/genome-vendor/flexbar) to remove adaptor.
+# Those two programs do not come with piPipes so please install them if you don't already have them.
 
 fastq-dump -F -Z SRR010951 | \
-cutadapt -a TCGTATGCCG -O 6 -m 18 --discard-untrimmed - | \
-gzip > Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz
+flexbar -r - \
+	-as TCGTATGCCG \
+	-at 1.0 \
+	-ao 6 \
+	--max-uncalled 0 \
+	--min-read-length 18 \
+	-n 8 \
+	-f i1.8 \
+	-z GZ \
+	-t Zamore.SRA.ago3_het.ox.ovary.trimmed
 
 # Note: We used the escape symbol \ throughout this document for clarity purpose (So that we can
 # break the command into multiple lines. And also because Markdown language does not do text-wrap
 # for codes). You can remove the \ symbol and put everything on one line, like:
-fastq-dump -F -Z SRR010951 | cutadapt -a TCGTATGCCG -O 6 -m 18 --discard-untrimmed - | gzip > ...
+fastq-dump -F -Z SRR010951 | flexbar ...
 ```
 
 ### Check usage message
@@ -54,7 +63,7 @@ piPipes small -h
 # 1>: write the STDOUT to this file (optional)
 # 2>: write the STDERR to this file (optional)
 piPipes small \
-	-i Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz \
+	-i Zamore.SRA.ago3_het.ox.ovary.trimmed.fastq.gz \
 	-g dm3 \
 	-o Zamore.SRA.ago3_het.ox.ovary.piPipes_out \
 	1> Zamore.SRA.ago3_het.ox.ovary.piPipes.stdout \
@@ -64,7 +73,7 @@ piPipes small \
 ### Debug mode with more information printed to stderr
 ```bash
 piPipes_debug small \
-	-i Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz \
+	-i Zamore.SRA.ago3_het.ox.ovary.trimmed.fastq.gz \
 	-g dm3 \
 	-o Zamore.SRA.ago3_het.ox.ovary.piPipes_out \
 	1> Zamore.SRA.ago3_het.ox.ovary.piPipes.stdout \
@@ -106,7 +115,7 @@ piPipes_debug small \
 # (3) Use $HOME instead of ~ to indicate the home directory. Unless present at the
 # beginning of a string, ~ is not properly expanded BEFORE piPipes can even see it
 piPipes small \
-	-i Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz \
+	-i Zamore.SRA.ago3_het.ox.ovary.trimmed.fastq.gz \
 	-g dm3 \
 	-o Zamore.SRA.ago3_het.ox.ovary.piPipes_out \
 	-N uniqueXmiRNA \
@@ -121,7 +130,7 @@ piPipes small \
 ### Interpretation of the output files
 The output folder should contain following folders
 ```bash
-# Output of Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz
+# Output of Zamore.SRA.ago3_het.ox.ovary.trimmed.fastq.gz
 input_read_files/
 rRNA_mapping/
 hairpins_mapping/
@@ -423,9 +432,9 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.piRNAcluster.pdf
 ```bash
 fastq-dump -F -Z SRR010951 | \
 	cutadapt -a TCGTATGCCG -O 6 -m 18 --discard-untrimmed - | \
-	gzip > Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz
+	gzip > Zamore.SRA.ago3_het.ox.ovary.trimmed.fastq.gz
 piPipes small \
-	-i Zamore.SRA.ago3_het.ox.ovary.trimmed.fq.gz \
+	-i Zamore.SRA.ago3_het.ox.ovary.trimmed.fastq.gz \
 	-g dm3 \
 	-o Zamore.SRA.ago3_het.ox.ovary.piPipes_out \
 	1> Zamore.SRA.ago3_het.ox.ovary.piPipes.stdout \
