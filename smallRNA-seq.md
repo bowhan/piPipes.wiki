@@ -350,10 +350,17 @@ Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.piRNAcluster.a2.
 Zamore.SRA.ago3_het.ox.ovary.trimmed.x_rRNA.x_hairpin.dm3v0a.un.piRNAcluster.a2.summary
 ```
 
-`Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats` and has basic information on the library.
-`Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats.exclusive_genomic_feature.count` contains
-the reads number been partitioned to each genomic features. See the explanation for the pie chart
-below for more information.
+`Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats` and has overall information on the library.
+
+`Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats.exclusive_genomic_feature.count` contains reads count
+for a few genomic features that are largely exclusive to each other.
+The reads number been partitioned to each genomic features.
+For example, if a sequence, which has 100 reads and mapped to 10 loci,
+one locus overlaps with both "piRNA cluster" and "transposons", each of them will obtain 100/10/2 = 5.
+Note that this is different from the calculation method in `summary` folder.
+
+*This purpose for this table is to create an overal idea of what has been cloned in this library*
+
 ```bash
 $ cat Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats
 total reads as input of the pipeline	1884325
@@ -365,6 +372,12 @@ genome unique mapping reads (-rRNA; +miRNA_hairpin)	352468
 genome unique mapping reads (-rRNA; -miRNA_hairpin)	226978
 genome multiple mapping reads (-rRNA; -miRNA_hairpin)	893761
 ```
+
+`summaries/` contains statistics for more genomic features. Different from "basic_stats.exclusive_genomic_feature.count",
+reads in this tables has only been partitioned to the number of loci but not the number of feature: the same read
+can be counted twice in BOTH "piRNA cluster" and "transposon". This can cause false positive but will increase the sensitivity
+of the analysis.
+*this purpose of this table is to provide a detailed quantification on each genomic feature*
 
 `pdfs/` contains all the pdf output:
 ```bash
