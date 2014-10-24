@@ -41,7 +41,23 @@ piPipes rna \
   -l Zamore.RSQ.amyb_het.testis.14dpp.rep1_1.fastq.gz \
   -r Zamore.RSQ.amyb_het.testis.14dpp.rep1_2.fastq.gz \
   -g mm9 \
+  -o Zamore.RSQ.amyb_het.testis.14dpp.rep1.piPipes_out_SE \
+  1> Zamore.RSQ.amyb_het.testis.14dpp.rep1.stdout \
+  2> Zamore.RSQ.amyb_het.testis.14dpp.rep1.stderr
+  
+# Or using single-end mode _1 is in the same direction, so option -L is provided
+piPipes rna \
+  -i Zamore.RSQ.amyb_het.testis.14dpp.rep1_1.fastq.gz \
+  -L \
+  -g mm9 \
   -o Zamore.RSQ.amyb_het.testis.14dpp.rep1.piPipes_out \
+  1> Zamore.RSQ.amyb_het.testis.14dpp.rep1.stdout \
+  2> Zamore.RSQ.amyb_het.testis.14dpp.rep1.stderr
+  
+piPipes rna \
+  -i Zamore.RSQ.amyb_het.testis.14dpp.rep1_2.fastq.gz \
+  -g mm9 \
+  -o Zamore.RSQ.amyb_het.testis.14dpp.rep1.piPipes_out_SE \
   1> Zamore.RSQ.amyb_het.testis.14dpp.rep1.stdout \
   2> Zamore.RSQ.amyb_het.testis.14dpp.rep1.stderr
 ```
