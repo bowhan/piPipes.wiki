@@ -3,7 +3,7 @@ This document explains how to obtain **piPipes** from Github and how to install 
 
 
 ## To obtain and update piPipes
-### obtain piPipes using commandline git
+### To obtain piPipes using commandline git
 To clone the directory from Github, you will need to have `git` installed on your system.
 If not, please download git [here](http://git-scm.com/).
 ```bash
@@ -42,17 +42,17 @@ git checkout fe137aab4c81c6b0ff3f66cef68e3b7e396aba15 common/dm3/structured_loci
 git pull
 ```
 
-### Reinstall (start from scratch)
+### To re-install (start from scratch)
 ```bash
 # If you have git, enter the piPipe directory and then type:
 git reset --hard origin/master
 ```
 
-### obtain piPipes from release page
+### To obtain piPipes from release page
 Alternatively, you can obtain **piPipes** from its [release page](https://github.com/bowhan/piPipes/releases). 
 Note that you will not be able to make upgrades without `git`.
 
-## Set up piPipes
+## To set up piPipes
 Make symbol links to **piPipes** script, so that you can find **piPipes** without explicitly typing the absolute path:
 ``` bash
 # Enter the piPipes directory
