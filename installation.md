@@ -161,7 +161,6 @@ piPipes install -g dm3
 # accelerates the installation process.
 piPipes install -g dm3 -c 8
 
-#Note: the installation of R packages is NOT multi-threading safe, so install each genome separately
 ```
 Notes:
 
@@ -172,6 +171,8 @@ Notes:
 Our lab uses 20-22 nt for fly/mouse siRNA, 23–29 nt for fly piRNA and 23–35 for mouse piRNA.
 This information is stored in `common/dm3/variables` files and users can change the values manually later.
 
+* The installation of R packages is NOT multi-threading safe, so please install each genome separately.
+
 ### Genome Assembly Supported
 Currently, _Drosophila melanogaster_ and _Mus Musculus_ piRNAs are the most well studied.
 **piPipes** is optimized for those two species (assembly version _dm3_ and _mm9_ from UCSC).
@@ -181,7 +182,7 @@ Please contact us if you would like to contribute to the annotations of organism
 ### File organization
 All the files for a specific genome are stored under the `/path/to/piPipes/common/`. 
 For example, fly files are stored under `/path/to/piPipes/common/dm3`.
-Most of them are in gziped BED format.
+Most of them are in gzipped BED format.
 
 ### dm3
 **piPipes** downloads the annotation from [iGenome](http://support.illumina.com/sequencing/sequencing_software/igenome.ilmn), which misses the **chrU** and **X-TAS**.
