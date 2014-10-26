@@ -160,6 +160,8 @@ piPipes install -g dm3
 # Some steps take advantage of multiple CPUs, so providing more than one CPUs using `-c`
 # accelerates the installation process.
 piPipes install -g dm3 -c 8
+
+#Note: the installation of R packages is NOT multi-threading safe, so install each genome separately
 ```
 Notes:
 
