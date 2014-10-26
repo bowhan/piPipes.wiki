@@ -2,8 +2,8 @@
 This document explains how to obtain **piPipes** from Github and how to install genome files.
 
 
-## To obtain piPipes
-### From Github
+## To obtain and update piPipes
+### obtain piPipes using commandline git
 To clone the directory from Github, you will need to have `git` installed on your system.
 If not, please download git [here](http://git-scm.com/).
 ```bash
@@ -12,11 +12,47 @@ If not, please download git [here](http://git-scm.com/).
 git clone git@github.com:bowhan/piPipes.git
 ```
 
-### From release page
+### To update piPipes
+```bash
+# If you have git, enter the piPipe directory and then type:
+git pull
+
+# occasionally, you might get error message like:
+git pull
+Updating 42bf792..fe137aa
+error: Untracked working tree file 'common/dm3/rRNA.fa' would be overwritten by merge.  Aborting
+# this issue originated from the explicit inclusion of rRNA.fa file in piPipes, which conflicts
+# with the same file extracted from iGenome when you install the genome
+# to solve "Untracked working tree file":
+rm -f common/dm3/rRNA.fa && git pull
+
+
+# you might also get error like
+warning: Cannot merge binary files: common/dm3/structured_loci.bed.gz 
+(HEAD vs. fe137aab4c81c6b0ff3f66cef68e3b7e396aba15)
+
+Auto-merging common/dm3/structured_loci.bed.gz
+CONFLICT (content): Merge conflict in common/dm3/structured_loci.bed.gz
+Automatic merge failed; fix conflicts and then commit the result.
+
+# this issue originated from force update of file which was included in gitignore
+# to solve "Merge conflict":
+git checkout fe137aab4c81c6b0ff3f66cef68e3b7e396aba15 common/dm3/structured_loci.bed.gz 
+# "fe137aab4c81c6b0ff3f66cef68e3b7e396aba15" came from the line: (HEAD vs. fe137aab4c81c...
+git pull
+```
+
+### Reinstall (start from scratch)
+```bash
+# If you have git, enter the piPipe directory and then type:
+git reset --hard origin/master
+```
+
+### obtain piPipes from release page
 Alternatively, you can obtain **piPipes** from its [release page](https://github.com/bowhan/piPipes/releases). 
 Note that you will not be able to make upgrades without `git`.
 
-### Set up
+## Set up piPipes
 Make symbol links to **piPipes** script, so that you can find **piPipes** without explicitly typing the absolute path:
 ``` bash
 # Enter the piPipes directory
@@ -99,18 +135,6 @@ $ echo 1 | awk '{print ARGIND}'
 $ brew install gawk
 # then you have to make a symbol link in the /bin directory of piPipes to make it use it as  "awk"
 $ ln -s $HOME/.linuxbrew/bin/gawk /path/to/piPipes/bin/awk
-```
-
-### To update piPipes
-```bash
-# If you have git, enter the piPipe directory and then type:
-git pull
-```
-
-### Reinstall (start from scratch)
-```bash
-# If you have git, enter the piPipe directory and then type:
-git reset --hard origin/master
 ```
 
 ## To install genome
