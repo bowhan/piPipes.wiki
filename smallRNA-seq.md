@@ -487,7 +487,7 @@ pdfs/
 ```bash
 # abundance of miRNA sequences with different 5' and 3' end
 ago3.miRNA.relative.abundance.normalized_by_sirna
-# field 1:	miRNA name
+# field 1:	miRNA hairpin name
 # field 2:	relative distance to the 5' end of miRBase annotated miRNA
 # field 3:	relative distance to the 3' end of miRBase annotated miRNA
 # field 4:	normalized reads for 5' arm miRNA in sample A
