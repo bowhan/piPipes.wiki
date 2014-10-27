@@ -100,6 +100,8 @@ cummeRbund
 # 2. HTSeq-count
 # Please follow instructions on http://www-huber.embl.de/users/anders/HTSeq/doc/install.html
 # to install HTSseq-count
+# or if you have pip set up
+pip install HTSeq
 #! if successfully installed:
 $ which htseq-count
 ~/bin/htseq-count
@@ -109,6 +111,8 @@ $ which htseq-count
 # 3. MACS2
 # Please follow instructions on https://github.com/taoliu/MACS/blob/master/INSTALL.rst
 # to install MACS2
+# or if you have pip
+pip install macs2
 #! if successfully installed:
 $ which macs2
 ~/bin/macs2
