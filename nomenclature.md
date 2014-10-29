@@ -42,7 +42,7 @@ awk '{if ($5==1) c+=$4 }END{print c}' $BED2
 awk '{c+=$4/$5}END{print c}' $BED2
 
 # to count unique + multi-mappers species
-awk '{if ($5==1) c[$7]=1 }END{print length(c)}' $BED2
+awk '{c[$7]=1}END{print length(c)}' $BED2
 # or slower, O(n) v.s O(nlog(n)), but more intuitive
 cut -f7 $BED2 | sort -u | wc -l
 ```

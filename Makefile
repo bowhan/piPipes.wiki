@@ -4,7 +4,7 @@ OPT = -V geometry:margin=.6in --highlight-style=zenburn
 
 all:  $(PROG)
 
-piPipes.manual.pdf: home.pdf installation.pdf smallRNA.pdf RNA-seq.pdf Degradome-seq.pdf ChIP-seq.pdf Genome-seq.pdf Benchmark.pdf
+piPipes.manual.pdf: home.pdf installation.pdf smallRNA.pdf RNA-seq.pdf Degradome-seq.pdf ChIP-seq.pdf Genome-seq.pdf Benchmark.pdf nomenclature.pdf
 	PDFconcat -o $@ $^
 
 home.pdf:	Home.md
@@ -31,7 +31,10 @@ Genome-seq.pdf: Genome-seq.md
 Benchmark.pdf: Benchmark.md
 	pandoc $^ -o $@ $(OPT)
 
-piPipes.manual.epub: Home.md installation.md smallRNA-seq.md RNA-seq.md Degradome-seq.md ChIP-seq.md Genome-seq.md Benchmark.md
+nomenclature.pdf: nomenclature.md
+	pandoc $^ -o $@ $(OPT)
+
+piPipes.manual.epub: Home.md installation.md smallRNA-seq.md RNA-seq.md Degradome-seq.md ChIP-seq.md Genome-seq.md Benchmark.md nomenclature.md
 	pandoc $^ -o $@ $(OPT) -S --epub-metadata=metadata.xml
 
 clean:
