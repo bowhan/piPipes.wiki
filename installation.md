@@ -9,7 +9,7 @@ If not, please download git [here](http://git-scm.com/).
 ```bash
 # The genome sequence and annotations will be stored under the piPipes directory
 # so allow extra ~8.5 G for dm3 (fly), ~90 G for mm9 (mouse), ~131 G for hg19 (human)
-git clone git@github.com:bowhan/piPipes.git
+git clone https://github.com/bowhan/piPipes.git
 ```
 
 ### To update piPipes
