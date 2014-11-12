@@ -37,8 +37,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 
 # this issue originated from force update of file which was included in gitignore
 # to solve "Merge conflict":
-git checkout fe137aab4c81c6b0ff3f66cef68e3b7e396aba15 common/dm3/structured_loci.bed.gz 
-# "fe137aab4c81c6b0ff3f66cef68e3b7e396aba15" came from the line: (HEAD vs. fe137aab4c81c...
+git checkout -- common/dm3/structured_loci.bed.gz 
 git pull
 ```
 
@@ -46,6 +45,10 @@ git pull
 ```bash
 # If you have git, enter the piPipe directory and then type:
 git reset --hard origin/master
+# to re-install a genome in a clean background, enter the common/ directory and do:
+rm -rf bosTau7
+git checkout -- bosTau7
+piPipes install -g bosTau7
 ```
 
 ### To obtain piPipes from release page
