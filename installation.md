@@ -283,7 +283,7 @@ grep -v mdg4
 **piPipes** uses the piRNA cluster annotation from [Rosenkranz, et al., BMC Bioinformatics, 2013](http://dx.doi.org/10.1186/1471-2105-13-5) and transposon annotation from [repBase](http://www.girinst.org/repbase/).
 
 
-### other genomes
+### other genomes with iGenome support
 In order for **piPipes** to perform its full function on other genomes, the following steps should be completed:
 
 1.Annotate piRNA cluster and provide it in BED format. Pleases also provide the sequences in a file named `${GENOME}.piRNAcluster.fa`.
@@ -299,6 +299,31 @@ Comput Biol Chem (2014).
 We have already included those files for many organisms in the `common` folder.
 If the folder already exist, there is no need to do this step.
 ```bash
+
+### other genomes without iGenome support
+We provided an option `-C` to install genomes that are not currently supported by iGenome:
+```bash
+-C  Custom genome installation. The user will need to create a folder 
+    $PIPELINE_DIRECTORY/common/GENOME and provide the following files:
+	$PIPELINE_DIRECTORY/common/GENOME/GENOME.fa --> genome sequence in fasta format
+	$PIPELINE_DIRECTORY/common/GENOME/GENOME.transposon.fa --> transposon sequence in fasta format
+	$PIPELINE_DIRECTORY/common/GENOME/GENOME.piRNAcluster.bed --> piRNA cluster in bed format
+	$PIPELINE_DIRECTORY/common/GENOME/GENOME.genes.gtf --> genes annotation in gtf format
+	$PIPELINE_DIRECTORY/common/GENOME/GENOME.hairpin.fa --> miRNA hairpin sequence in fasta format
+	$PIPELINE_DIRECTORY/common/GENOME/GENOME.mature.fa --> miRNA sequence in fasta format
+  *Note that if you obtain hairpin and mature sequences from miRBase, you can extract the sequences 
+corresponding to your genome using $PIPELINE_DIRECTORY/bin/piPipes_extract_organiam_from_fa.py:
+	$PIPELINE_DIRECTORY/bin/piPipes_extract_organiam_from_fa.py hairpin.fa dme > \
+		$PIPELINE_DIRECTORY/common/dm3/dm3.hairpin.fa
+	$PIPELINE_DIRECTORY/bin/piPipes_extract_organiam_from_fa.py mature.fa  dme > \
+		$PIPELINE_DIRECTORY/common/dm3/dm3.mature.fa
+  Then run: 
+  
+  piPipes install -g GENOME -C
+```
+
+Then please create the genome_feature files according to the instruction at the end of this document.
+
 # Currently the following genomes have been done for this step
 bosTau7
 rn5
