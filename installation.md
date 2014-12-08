@@ -298,7 +298,7 @@ Comput Biol Chem (2014).
 2.Get gene structure annotations from UCSC table browser or through the mySQL interface.
 We have already included those files for many organisms in the `common` folder.
 If the folder already exist, there is no need to do this step.
-```bash
+```
 
 ### other genomes without iGenome support
 We provided an option `-C` to install genomes that are not currently supported by iGenome:
