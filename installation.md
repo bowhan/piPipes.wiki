@@ -526,3 +526,33 @@ Follow the following example to set up:
 	Genes_repBase_Cluster=$COMMON_FOLDER/dm3.genes+repBase+piRNACluster.gtf
 	declare -a HTSEQ_TARGETS=( "Genes_transposon_Cluster" "Genes_repBase_Cluster" )
 ```
+
+For example:
+
+```bash
+	# put the bed files under the common/xxx folder
+	#MASK is used to mask regions
+ 	MASK=$COMMON_FOLDER/region_I_want_to_mask.bed
+	# some regions of interest
+	piRNACluster=$COMMON_FOLDER/piRNAcluster.bed
+	myGene=$COMMON_FOLDER/myGene.bed
+	regionOfInterest=$COMMON_FOLDER/region1.bed
+	# put them in an array in this awy
+	declare -a TARGETS=( \
+	"piRNACluster" \
+	"myGene" \
+	"regionOfInterest" \
+	)
+
+# The following variables are for the pie chart, which gives reads information for genomic
+# features that are mostly exclusive to each other. Different from the genomic feature count
+# using TARGETS, reads mappable to genomic features in TARGETS_EXCLUSIVE will be partitioned.
+# For example, if a read overlaps with a region annotated as both piRNA_Cluster and Repeats, 
+# piRNA_Cluster and Repeats will each get half of the reads.
+# Please see small RNA-seq pipeline document for more information.
+	declare -a TARGETS_EXCLUSIVE=(\
+	"piRNACluster" \
+	"myGene" \
+	"regionOfInterest" \
+	)
+```
