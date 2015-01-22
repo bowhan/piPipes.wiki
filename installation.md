@@ -90,7 +90,7 @@ RColorBrewer
 ggplot2
 ggthemes
 gplots
-multicore
+parallel
 scales
 reshape
 gridExtra
@@ -115,7 +115,8 @@ $ which htseq-count
 # Please follow instructions on https://github.com/taoliu/MACS/blob/master/INSTALL.rst
 # to install MACS2
 # or if you have pip
-pip install macs2
+pip install macs2 # please run "macs2 callpeak -h" to see if the option --outdir is included...; if not, install it from github
+
 #! if successfully installed:
 $ which macs2
 ~/bin/macs2
