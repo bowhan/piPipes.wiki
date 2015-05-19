@@ -77,10 +77,10 @@ To avoid mixing them with your own versions, we do not recommend to add `/piPipe
 #! if successfully installed:
 $ which Rscript
 ~/bin/Rscript
-# ! Note the newer version of R has a different behavior for read.table ().
-# Please use version earlier than R 3.1.0.
+# ! Note R 3.1.0 has a different behavior for read.table ().
 # http://stackoverflow.com/questions/22962917/barplot-failure-in-r-3-1-0-read-csv-converting-what-should-be-numerics-to-facto/23225932#23225932
-# Try to keep only one version of R in your system or $PATH
+# and has been fixed in 3.1.1...
+# Also try to keep only one version of R in your system or $PATH
 # Many of the "bugs" reported by our users were caused by multiple versions of R!
 
 # FYI: in the installation pipeline, piPipes will try to install the following packages.
@@ -128,7 +128,10 @@ cpan Statistics::Descriptive
 #! if successfully installed:
 $ perl -MStatistics::Descriptive -e "print \"Installed.\\n\";"
 Installed.
-# This module is only used in genome-seq pipeline; if you are not planning to use genome-seq 
+# Bio::Seq
+# please follow the instructions here
+# http://www.bioperl.org/wiki/Installing_BioPerl_on_Unix
+# Theose two modules are only used in genome-seq pipeline; if you are not planning to use genome-seq 
 # pipeline, you might not need it
 
 # 5. GNU awk
