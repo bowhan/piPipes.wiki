@@ -328,6 +328,7 @@ corresponding to your genome using $PIPELINE_DIRECTORY/bin/piPipes_extract_organ
 Then please create the genome_feature files according to the instruction at the end of this document.
 
 # Currently the following genomes have been done for this step
+```
 bosTau7
 rn5
 danRer7
@@ -389,6 +390,12 @@ For example, run:
 ```bash
 # Enter the directory unarchived from RepBase19.02.fasta.tar.gz
 $ cat humrep.ref humsub.ref > ../hg19/hg19.repBase.fa
+# for hg19 genome, please then run 
+bash reformat_repBase_for_eXpress.sh hg19/hg19.repBase.fa > hg19/hg19.repBase.fa.1 && \
+mv hg19/hg19.repBase.fa.1 hg19/hg19.repBase.fa
+# it replace space in the fasta header to underscore
+# this step is essential since eXpress only uses the first token as name
+# and some transposon sequences share same name
 ```
 ### **genomic features**
 **piPipes** includes a bunch of **genomic features (bed)** in the **genomic_features** file under the directory of each genome.
