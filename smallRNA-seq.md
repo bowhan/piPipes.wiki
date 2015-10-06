@@ -28,26 +28,15 @@ Compressing the Fastq file is also optional. All pipelines in **piPipes** take g
 ```bash
 # Use fastq-dump from SRATools (http://www.ncbi.nlm.nih.gov/Traces/sra/?view=software)
 # to download data and convert it to fastq; this step requires internet access.
-
-# Use flexbar (https://github.com/genome-vendor/flexbar) to remove adaptor.
-# Those two programs do not come with piPipes so please install them if you don't already have them.
-
+# adaptor needs to be trimmed first
 fastq-dump -F -Z SRR010951 | \
-flexbar -r - \
-	-as TCGTATGCCG \
-	-at 1.0 \
-	-ao 6 \
-	--max-uncalled 0 \
-	--min-read-length 18 \
-	-n 8 \
-	-f i1.8 \
-	-z GZ \
-	-t Zamore.SRA.ago3_het.ox.ovary.trimmed
+your_favorite_adaptor_trimmed \
+> Zamore.SRA.ago3_het.ox.ovary.trimmed
 
 # Note: We used the escape symbol \ throughout this document for clarity purpose (So that we can
 # break the command into multiple lines. And also because Markdown language does not do text-wrap
 # for codes). You can remove the \ symbol and put everything on one line, like:
-fastq-dump -F -Z SRR010951 | flexbar ...
+fastq-dump -F -Z SRR010951 | your_favorite_adaptor_trimmed ...
 ```
 
 ### Check usage message
