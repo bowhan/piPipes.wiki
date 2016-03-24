@@ -109,7 +109,7 @@ htseq_count/
 genome_mapping/
 Zamore.RSQ.amyb_het.testis.14dpp.basic_stats
 pdfs/
-gene_transposon_cluster_direct_mapping/
+direct_transcriptome_mapping/
 ```
 
 `Zamore.RSQ.amyb_het.testis.14dpp.basic_stats` contains the basic statistical information on the library
@@ -249,14 +249,14 @@ Zamore.RSQ.amyb_het.testis.14dpp.x_rRNA.mm9.Genes_repBase_Cluster.htseqcount.uni
 Zamore.RSQ.amyb_het.testis.14dpp.x_rRNA.mm9.Genes_repBase_Cluster.htseqcount.union.AS.out
 ```
 
-`gene_transposon_cluster_direct_mapping/` contains output from [eXpress](http://bio.math.berkeley.edu/eXpress/overview.html)
+`direct_transcriptome_mapping/` contains output from [eXpress](http://bio.math.berkeley.edu/eXpress/overview.html)
 Different from the "genome mapping + Cufflinks/HTSeq" strategy, this method directly aligns input reads to transcriptome and estimates transcript abundance from there.
 Same as Cufflinks, eXpress also uses "EM algorithm" for multiple-mappers assignment.
 ```bash
 # direct alignment by Bowtie2
-Zamore.RSQ.amyb_het.testis.14dpp.gene+cluster+repBase.log
-Zamore.RSQ.amyb_het.testis.14dpp.gene+cluster+repBase.bam
-Zamore.RSQ.amyb_het.testis.14dpp.gene+cluster+repBase.sorted.unique.bed
+Zamore.RSQ.amyb_het.testis.14dpp.gene+transposon.log
+Zamore.RSQ.amyb_het.testis.14dpp.gene+transposon.bam
+Zamore.RSQ.amyb_het.testis.14dpp.gene+transposon.sorted.unique.bed
 
 # transposon sizes file, required to make bigWig
 transposon.sizes
