@@ -21,7 +21,7 @@ piPipes install -g dm6
 ```
 
 ### Download small RNA sample data from NCBI SRA and remove adaptors
-In this example, we used `fastq-dump` to obtain the data from [NCBI SRA](http://www.ncbi.nlm.nih.gov/sra) and `flexbar` to remove adaptors.
+In this example, we used `fastq-dump` to obtain the data from [NCBI SRA](http://www.ncbi.nlm.nih.gov/sra) and `cutadapt` to remove adaptors.
 The user does not need to use these two specific programs.
 Compressing the Fastq file is also optional. All pipelines in **piPipes** take gzipped file as input.
 
