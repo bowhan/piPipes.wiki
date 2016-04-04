@@ -30,8 +30,9 @@ Compressing the Fastq file is also optional. All pipelines in **piPipes** take g
 # to download data and convert it to fastq; this step requires internet access.
 # adaptor needs to be trimmed first
 fastq-dump -F -Z SRR010951 | \
-your_favorite_adaptor_trimmed \
-> Zamore.SRA.ago3_het.ox.ovary.trimmed
+    cutadapt -a TCGTATGCCG \
+    -O 6 -m 18 --discard-untrimmed - | \
+    gzip > Zamore.SRA.ago3_het.ox.ovary.trimmed.fastq.gz
 
 # Note: We used the escape symbol \ throughout this document for clarity purpose (So that we can
 # break the command into multiple lines. And also because Markdown language does not do text-wrap
@@ -357,7 +358,7 @@ For example, if a sequence, which has 100 reads and mapped to 10 loci,
 one locus overlaps with both "piRNA cluster" and "transposons", each of them will obtain 100/10/2 = 5.
 Note that this is different from the calculation method in `summary` folder.
 
-*This purpose for this table is to create an overal idea of what has been cloned in this library*
+*This purpose for this table is to create an overall idea of what has been cloned in this library*
 
 ```bash
 $ cat Zamore.SRA.ago3_het.ox.ovary.trimmed.basic_stats
@@ -470,6 +471,8 @@ transposon_abundance/
 piRNA_cluster_abundance/
 # PDF output
 pdfs/
+# interactive html plots
+interactive_plots
 ```
 
 `hairpin_compare/`
@@ -548,6 +551,8 @@ ago3Het_vs_ago3Mut.piRNAcluster.abundance.normalized_by_sirna.pdf
 Please see example figures from the Github Wiki page or our manuscript.
 
 ******
+###New interactive plots based on HTML and Javascript(D3)
+<a href="http://bowhan.github.io/D3/ago3Het_vs_ago3Mut.transposon.abundance.normalized_by_sirna.html">transposon abundance scatterplot</a>
 ###Flowchart and example figures from our manuscript
 <img align="left" src="https://dl.dropboxusercontent.com/u/5238651/Figure%20S1-1.png" width="80%" height="80%" />
 <img align="left" src="https://dl.dropboxusercontent.com/u/5238651/Figure%20S1-2.png" width="80%" height="80%" />
