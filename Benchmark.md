@@ -1,5 +1,5 @@
 # Benchmark of piPipes
-In this document we presents the running time and space usage by individual pipeline of `piPipes`. The figure can be downloaded from [here](https://dl.dropboxusercontent.com/u/5238651/piPipes%20Benchmark.png) or on the [Wiki](https://github.com/bowhan/piPipes/wiki/Benchmark).
+In this document we presents the running time and space usage by individual pipeline of `piPipes`.
 
 ## Details
 All the runnings were performed on [Massachusetts Green High Performance Computing Cluster](http://wiki.umassrc.org/wiki/index.php/Main_Page) using `piPipes` commit `ab50e8a2fae33edefcb7749e95cbf54a600c1c50`.
@@ -118,4 +118,4 @@ for i in `seq 2 2 10`; do
     rm -rf ${i}M.out ${i}M.r1.fq.gz ${i}M.r2.fq.gz
 done
 ```
-<img align="left" src="https://dl.dropboxusercontent.com/u/5238651/piPipes%20Benchmark.png" width="100%" height="100%" />
+<img align="left" src="img/piPipes%20Benchmark.png" width="100%" height="100%" />

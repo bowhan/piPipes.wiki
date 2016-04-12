@@ -58,11 +58,11 @@ piPipes chip \
 # -M: Path to BED files for meta-plot analysis on user-defined regions.
 #     The files should be delimited by comma.
 
-# the following three options toggle the usage of multi-mappers (unambiguous mappers) 
+# the following three options toggle the usage of multi-mappers (unambiguous mappers)
 # -u: Only use unique mappers. default: on
-# -m: Use both unique and multi-mappers. For multi-mappers, let Bowtie2 randomly report one locus 
+# -m: Use both unique and multi-mappers. For multi-mappers, let Bowtie2 randomly report one locus
 #     from the best alignment pool. default: off
-# -e: Use both unique and multi-mappers. For multi-mappers, use Expectation–Maximization algorithm 
+# -e: Use both unique and multi-mappers. For multi-mappers, use Expectation–Maximization algorithm
 #     implemented by CSEM to allocate them. Only alignments passing 0.5 CSEM posterior are kept.
 
 piPipes chip \
@@ -103,12 +103,12 @@ pdfs/
 
 - if `-u` is used (by default), reads are mapped to the genome by `bowtie2`, the bam file contains only the unique mapper
 - if `-m` is used, for each of the multi-mapper reads, `bowtie2` will randomly report one alignment from the best alignments.
-- if `-e` is used, reads are aligned to the genome using `bowtie` with `-a -m 100 --best --strata` (to report best alignments for multi-mappers with <= 100 loci). 
+- if `-e` is used, reads are aligned to the genome using `bowtie` with `-a -m 100 --best --strata` (to report best alignments for multi-mappers with <= 100 loci).
 Then the bam file will be used by `csem`, which uses Expectation–maximization algorithm to allocate multi-mappers. `piPipes` then filter the alignments
 and only keep the ones with crem posterior higher than 0.5. The reason to use `bowtie` instead of `bowtie2` is that `crem` currently is incompatible with `bowtie2` output.
 
-Note that `bowtie` is fundamentally a string matching algorithm, it can allow up to 3 mismatches and no indels. 
-`bowtie2` uses score matrix based alignment algorithm and are tolerable with more mismatches and indels. 
+Note that `bowtie` is fundamentally a string matching algorithm, it can allow up to 3 mismatches and no indels.
+`bowtie2` uses score matrix based alignment algorithm and are tolerable with more mismatches and indels.
 Thus for long reads (>70), we recommend using `-u`. For targets enriched in repetitive region, including H3K9me2/3 or Rhino,
 we recommend to use `-m` so that we don't lose important information.
 
@@ -274,4 +274,4 @@ Please see example figures from the Github Wiki page or our manuscript.
 
 ##Flowchart and example figures from our manuscript
 ******
-<img align="left" src="https://dl.dropboxusercontent.com/u/5238651/Figure%20S4.png" width="80%" height="80%" />
+<img align="left" src="img/Figure%20S4.png" width="80%" height="80%" />

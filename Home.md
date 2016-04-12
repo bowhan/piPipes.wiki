@@ -1,4 +1,4 @@
-<img align="left" src="https://dl.dropboxusercontent.com/u/5238651/pipipe%20logo.jpg" width="90%" height="90%" />
+<img align="left" src="img/pipipelogo.jpg" width="90%" height="90%" />
 
 
 
