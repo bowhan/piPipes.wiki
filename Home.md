@@ -3,7 +3,7 @@
 
 
 #**piPipes Manual**
-### 05-19-2015
+### 04-12-2016
 
 **piPipes** is a set of pipelines developed in the [Zamore Lab](http://www.umassmed.edu/zamore) and [ZLab](http://zlab.umassmed.edu/zlab) to analyze piRNA/transposon from different Next Generation Sequencing libraries (including *small RNA-seq*, *RNA-seq*, *Genome-seq*, *ChIP-seq*, *CAGE/Degradome-Seq*).
 
