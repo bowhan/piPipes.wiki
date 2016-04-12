@@ -118,4 +118,4 @@ for i in `seq 2 2 10`; do
     rm -rf ${i}M.out ${i}M.r1.fq.gz ${i}M.r2.fq.gz
 done
 ```
-[[img/piPipes%20Benchmark.png]]
+[[img/benchmark.png]]

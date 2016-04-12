@@ -274,4 +274,4 @@ Please see example figures from the Github Wiki page or our manuscript.
 
 ##Flowchart and example figures from our manuscript
 ******
-[[img/Figure%20S4.png]]
+[[img/S4.png]]

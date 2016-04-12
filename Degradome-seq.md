@@ -300,4 +300,4 @@ Please see example figures from the Github Wiki page or our manuscript.
 
 ##Flowchart and example figures from our manuscript
 ******
-[[img/Figure%20S3.png]]
+[[img/S3.png]]

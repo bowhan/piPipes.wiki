@@ -183,5 +183,5 @@ Please see example figures from the Github Wiki page or our manuscript.
 
 ##Flowchart and example figures from our manuscript
 ******
-[[img/Figure%20S5.png]]
+[[img/S5.png]]
 [[img/genomic_seq.sample.fig.png]]
