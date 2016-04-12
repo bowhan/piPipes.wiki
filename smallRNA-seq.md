@@ -554,5 +554,5 @@ Please see example figures from the Github Wiki page or our manuscript.
 ###New interactive plots based on HTML and Javascript(D3)
 <a href="http://bowhan.github.io/D3/ago3Het_vs_ago3Mut.transposon.abundance.normalized_by_sirna.html">transposon abundance scatterplot</a>
 ###Flowchart and example figures from our manuscript
-<img align="left" src="img/Figure%20S1-1.png" width="80%" height="80%" />
-<img align="left" src="img/Figure%20S1-2.png" width="80%" height="80%" />
+[[img/S1-1.png]]
+[[img/S1-2.png]]
